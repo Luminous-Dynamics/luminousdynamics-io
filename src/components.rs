@@ -118,7 +118,7 @@ pub fn ProjectCard(
     #[prop(into)] description: String,
     #[prop(into)] href: String,
     #[prop(into)] link_label: String,
-    #[prop(optional, into)] detail_href: Option<String>,
+    #[prop(into)] detail_href: String,
 ) -> impl IntoView {
     view! {
         <article class="content-card project-card">
@@ -128,8 +128,8 @@ pub fn ProjectCard(
             </div>
             <h3>{title}</h3>
             <p>{description}</p>
-            {detail_href.map(|url| view! {
-                <a class="card-link" href={url}>"Read project deep dive " <span aria-hidden="true">"→"</span></a>
+            {(!detail_href.is_empty()).then(|| view! {
+                <a class="card-link" href=detail_href.clone()>"Read project deep dive " <span aria-hidden="true">"→"</span></a>
             })}
             <a class="card-link" href={href} target="_blank" rel="noopener noreferrer">
                 {link_label} <span aria-hidden="true">"↗"</span>
