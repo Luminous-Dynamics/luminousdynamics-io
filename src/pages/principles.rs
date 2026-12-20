@@ -1,13 +1,11 @@
 use leptos::prelude::*;
-use leptos_meta::{Meta, Title};
 
-use crate::components::{Callout, PageHero, SiteLayout};
+use crate::components::{Callout, PageHero, SiteLayout, PageMeta};
 
 #[component]
 pub fn PrinciplesPage() -> impl IntoView {
     view! {
-        <Title text="Principles — Luminous Dynamics"/>
-        <Meta name="description" content="Structural Love and the Eight Harmonies: a philosophical framework for dignity, consent, care, wisdom and flourishing."/>
+        <PageMeta title="Principles — Luminous Dynamics" description="Structural Love and the Eight Harmonies: a philosophical framework for dignity, consent, care, wisdom and flourishing." canonical="https://luminousdynamics.io/principles/"/>
         <SiteLayout>
             <PageHero
                 eyebrow="Foundational philosophy"
