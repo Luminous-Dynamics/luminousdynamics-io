@@ -42,6 +42,9 @@ jobs:
       - name: Test project registry and evidence records
         run: cargo test --locked
 
+      - name: Validate machine-readable research schema
+        run: python3 scripts/check_research_schema.py
+
       - name: Validate generated site
         run: python3 scripts/check_site.py dist
 
