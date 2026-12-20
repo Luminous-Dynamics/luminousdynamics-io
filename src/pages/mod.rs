@@ -1,10 +1,10 @@
 pub mod about;
+pub mod benchmarks;
 pub mod funding;
 pub mod home;
 pub mod library;
 pub mod not_found;
 pub mod principles;
+pub mod project_detail;
 pub mod projects;
 pub mod research;
-pub mod project_detail;
-pub mod benchmarks;
