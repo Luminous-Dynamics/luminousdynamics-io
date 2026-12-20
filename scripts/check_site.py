@@ -44,7 +44,10 @@ class PageParser(HTMLParser):
         self.canonicals: list[str] = []
         self.og_urls: list[str] = []
         self.links: list[str] = []
-        self.scripts: list[dict[str, str]] = []
+        self.scripts: list[tuple[dict[str, str], str]] = []
+        self._in_script = False
+        self._script_attrs: dict[str, str] = {}
+        self._script_body = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_map = {key.lower(): value or "" for key, value in attrs}
@@ -62,7 +65,9 @@ class PageParser(HTMLParser):
             if href:
                 self.links.append(href)
         elif tag == "script":
-            self.scripts.append(attrs_map)
+            self._in_script = True
+            self._script_attrs = attrs_map
+            self._script_body = ""
         elif tag == "a":
             href = attrs_map.get("href", "")
             if href:
@@ -71,10 +76,17 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "title" and self.title_depth:
             self.title_depth -= 1
+        elif tag == "script" and self._in_script:
+            self.scripts.append((self._script_attrs, self._script_body.strip()))
+            self._in_script = False
+            self._script_attrs = {}
+            self._script_body = ""
 
     def handle_data(self, data: str) -> None:
         if self.title_depth:
             self.title_parts.append(data)
+        if self._in_script:
+            self._script_body += data
 
 
 def route_target(output: Path, href: str) -> Path | None:
@@ -131,8 +143,13 @@ def main() -> int:
 
         parsed = PageParser()
         parsed.feed(text)
-        for script_attrs in parsed.scripts:
-            print(f"INFO: {rel}: generated script tag attributes={script_attrs}")
+        allowed_leptos_markers = {
+            "__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];",
+            "__INCOMPLETE_CHUNKS=[];",
+        }
+        for script_attrs, script_body in parsed.scripts:
+            if script_attrs.get("src") or script_body not in allowed_leptos_markers:
+                failures.append(f"{rel}: unexpected or non-empty script element: attrs={script_attrs}, body={script_body[:120]!r}")
         title = " ".join(parsed.title_parts).strip()
         if not title:
             failures.append(f"{rel}: missing page title")
