@@ -3,7 +3,7 @@
 ## Architecture
 
 - GitHub repository: Luminous-Dynamics/luminousdynamics-io
-- Source branch: main
+- Source branch: master
 - Build: Rust stable + Leptos 0.8 + leptos_static
 - Output: dist/
 - CDN/static hosting: Cloudflare Pages
