@@ -611,10 +611,7 @@ mod tests {
 
     #[test]
     fn project_detail_records_are_unique_and_match_catalogue() {
-        let slugs: BTreeSet<_> = PROJECT_DETAILS
-            .iter()
-            .map(|project| project.slug)
-            .collect();
+        let slugs: BTreeSet<_> = PROJECT_DETAILS.iter().map(|project| project.slug).collect();
         assert_eq!(
             slugs.len(),
             PROJECT_DETAILS.len(),
@@ -696,10 +693,7 @@ mod tests {
             .filter(|project| project_detail_route(project.slug).is_some())
             .map(|project| project.slug)
             .collect();
-        let detailed: BTreeSet<_> = PROJECT_DETAILS
-            .iter()
-            .map(|project| project.slug)
-            .collect();
+        let detailed: BTreeSet<_> = PROJECT_DETAILS.iter().map(|project| project.slug).collect();
         assert_eq!(routed, detailed);
     }
 }
