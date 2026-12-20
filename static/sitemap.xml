@@ -3,6 +3,13 @@
   <url><loc>https://luminousdynamics.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://luminousdynamics.io/projects/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://luminousdynamics.io/research/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luminousdynamics.io/benchmarks/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luminousdynamics.io/projects/symthaea/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luminousdynamics.io/projects/mycelix/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luminousdynamics.io/projects/symtropy/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luminousdynamics.io/projects/sol-atlas/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luminousdynamics.io/projects/xenia/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://luminousdynamics.io/projects/luminous-platform/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://luminousdynamics.io/funding/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://luminousdynamics.io/principles/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://luminousdynamics.io/library/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
