@@ -33,15 +33,19 @@ The .github/workflows/cloudflare-pages.yml workflow builds the static site and u
 
 ## Deployment verification checklist
 
-- /, /projects/, /research/, /funding/, /principles/, /library/ and /about/ each return 200.
+- /, /projects/, /research/, /benchmarks/, /funding/, /principles/, /library/ and /about/ each return 200.
+- /projects/symthaea/, /projects/mycelix/, /projects/symtropy/, /projects/sol-atlas/, /projects/xenia/ and /projects/luminous-platform/ each return 200.
 - /404.html returns the branded not-found page with an actual 404 response at the edge.
 - Every page has a unique title, description, Open Graph URL and canonical URL on https://luminousdynamics.io.
 - /robots.txt and /sitemap.xml are valid and refer only to the canonical .io host.
 - No first-party page links to an unowned historical domain.
-- No third-party script, font or CDN is required for normal navigation.
+- No third-party script, font or CDN is required for normal navigation; verify the restrictive CSP and absence of executable first-party JavaScript.
+- The build has passed the project-registry tests and machine-readable research-schema validator; the generated-site validator confirms route/sitemap parity, metadata, accessibility structure and raw HTML/CSS size budgets.
+- Run Lighthouse CI or equivalent lab diagnostics after preview deployment, then measure field Core Web Vitals at the 75th percentile after real traffic exists. The proposed goals are LCP <=2.5s, INP <=200ms and CLS <=0.1; do not describe lab scores or synthetic tests as field results.
+- Complete manual keyboard, zoom/reflow and screen-reader checks; automated accessibility checks are not by themselves WCAG conformance evidence.
 - _headers is active and security headers are present in the production response.
 - The site is usable with keyboard navigation, reduced motion and a narrow mobile viewport.
-- Cloudflare analytics and error logs are checked after cutover.
+- Cloudflare analytics, uptime checks and error logs are checked after cutover; establish an operational availability SLO only after sufficient observations exist.
 
 ## Rollback
 
