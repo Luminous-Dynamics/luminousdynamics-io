@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 
 use crate::components::{Callout, InfoCard, PageMeta, SiteLayout};
-use crate::content::{ProjectDetail, PROJECT_DETAILS};
+use crate::content::{PROJECT_DETAILS, ProjectDetail};
 
 fn detail(slug: &str) -> &'static ProjectDetail {
     PROJECT_DETAILS
