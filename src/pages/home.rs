@@ -5,10 +5,10 @@ use crate::components::{InfoCard, ProjectCard, SiteLayout, PageMeta};
 #[component]
 pub fn HomePage() -> impl IntoView {
     view! {
-        <Title text="Luminous Dynamics — Research & Open Systems Engineering"/>
-        <Meta
-            name="description"
-            content="Independent, open-source research in cognitive systems, decentralized coordination, resilient computing and simulation."
+        <PageMeta
+            title="Luminous Dynamics — Independent Research & Open Systems Engineering"
+            description="Independent, open-source research in cognitive systems, decentralized coordination, resilient computing and simulation."
+            canonical="https://luminousdynamics.io/"
         />
         <SiteLayout>
             <section class="hero">
