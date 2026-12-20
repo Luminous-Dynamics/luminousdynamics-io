@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::components::{Callout, PageHero, ProjectCard, SiteLayout, PageMeta};
+use crate::components::{Callout, PageHero, PageMeta, ProjectCard, SiteLayout};
 use crate::content::PROJECTS;
 
 #[component]
