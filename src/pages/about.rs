@@ -1,13 +1,11 @@
 use leptos::prelude::*;
-use leptos_meta::{Meta, Title};
 
-use crate::components::{PageHero, SiteLayout};
+use crate::components::{PageHero, SiteLayout, PageMeta};
 
 #[component]
 pub fn AboutPage() -> impl IntoView {
     view! {
-        <Title text="About — Luminous Dynamics"/>
-        <Meta name="description" content="The mission, working principles and accountability commitments of Luminous Dynamics."/>
+        <PageMeta title="About — Luminous Dynamics" description="The mission, working principles and accountability commitments of Luminous Dynamics." canonical="https://luminousdynamics.io/about/"/>
         <SiteLayout>
             <PageHero
                 eyebrow="About the organization"
