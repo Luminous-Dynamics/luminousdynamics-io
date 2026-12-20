@@ -63,6 +63,19 @@ pub fn ProjectDeepDivePage(project: &'static ProjectDetail) -> impl IntoView {
                                 }).collect_view()}
                             </div>
 
+                            <h2>"External comparison references"</h2>
+                            <p class="section-footnote">"These are comparator and standards references, not endorsements or proof of a completed head-to-head evaluation. Pin exact versions and configurations before benchmarking."</p>
+                            <ul class="comparator-list">
+                                {project.references.iter().map(|reference| view! {
+                                    <li>
+                                        <a href=reference.url target="_blank" rel="noopener noreferrer">
+                                            {reference.name} <span aria-hidden="true">"↗"</span>
+                                        </a>
+                                        <p>{reference.comparison_note}</p>
+                                    </li>
+                                }).collect_view()}
+                            </ul>
+
                             <h2>"Known limits and non-claims"</h2>
                             <p>{project.limitations}</p>
 
