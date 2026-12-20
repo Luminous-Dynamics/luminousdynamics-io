@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::components::{InfoCard, SiteLayout, PageMeta};
+use crate::components::{InfoCard, PageMeta, SiteLayout};
 use crate::content::featured_projects;
 
 #[component]
