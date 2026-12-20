@@ -1,5 +1,6 @@
 mod app;
 mod components;
+mod content;
 mod pages;
 
 use leptos::prelude::LeptosOptions;
