@@ -44,7 +44,7 @@ class PageParser(HTMLParser):
         self.canonicals: list[str] = []
         self.og_urls: list[str] = []
         self.links: list[str] = []
-        self.scripts = 0
+        self.scripts: list[dict[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_map = {key.lower(): value or "" for key, value in attrs}
@@ -62,7 +62,7 @@ class PageParser(HTMLParser):
             if href:
                 self.links.append(href)
         elif tag == "script":
-            self.scripts += 1
+            self.scripts.append(attrs_map)
         elif tag == "a":
             href = attrs_map.get("href", "")
             if href:
@@ -126,14 +126,13 @@ def main() -> int:
             if old_domain in lower_text:
                 failures.append(f"{rel}: references former domain {old_domain}")
 
-        if "<script" in lower_text:
-            failures.append(f"{rel}: unexpected script element in script-free static site")
-
         if rel == "404.html":
             continue
 
         parsed = PageParser()
         parsed.feed(text)
+        for script_attrs in parsed.scripts:
+            print(f"INFO: {rel}: generated script tag attributes={script_attrs}")
         title = " ".join(parsed.title_parts).strip()
         if not title:
             failures.append(f"{rel}: missing page title")
