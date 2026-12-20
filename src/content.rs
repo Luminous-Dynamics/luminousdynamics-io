@@ -421,3 +421,99 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         snapshot_date: "2026-11-28",
     },
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn project_slugs_are_unique() {
+        let slugs: BTreeSet<_> = PROJECTS.iter().map(|project| project.slug).collect();
+        assert_eq!(slugs.len(), PROJECTS.len(), "project slugs must be unique");
+    }
+
+    #[test]
+    fn project_detail_records_are_unique_and_match_catalogue() {
+        let slugs: BTreeSet<_> = PROJECT_DETAILS
+            .iter()
+            .map(|project| project.slug)
+            .collect();
+        assert_eq!(
+            slugs.len(),
+            PROJECT_DETAILS.len(),
+            "project detail slugs must be unique"
+        );
+
+        for detail in PROJECT_DETAILS {
+            assert!(
+                PROJECTS.iter().any(|project| project.slug == detail.slug),
+                "detail {} must have a catalogue entry",
+                detail.slug
+            );
+            let expected = format!("/projects/{}/", detail.slug);
+            assert_eq!(
+                project_detail_route(detail.slug).as_deref(),
+                Some(expected.as_str()),
+                "detail {} must have a matching static route",
+                detail.slug
+            );
+        }
+    }
+
+    #[test]
+    fn source_revisions_are_full_git_shas() {
+        for detail in PROJECT_DETAILS {
+            assert_eq!(
+                detail.source_revision.len(),
+                40,
+                "{} source revision must be a full 40-character SHA",
+                detail.slug
+            );
+            assert!(
+                detail
+                    .source_revision
+                    .bytes()
+                    .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase()),
+                "{} source revision must be lowercase hexadecimal",
+                detail.slug
+            );
+            assert!(
+                detail.source_url.contains(detail.source_revision),
+                "{} source URL must bind to the recorded revision",
+                detail.slug
+            );
+        }
+    }
+
+    #[test]
+    fn every_detail_has_bounded_benchmark_tracks() {
+        for detail in PROJECT_DETAILS {
+            assert!(
+                !detail.benchmarks.is_empty(),
+                "{} must define at least one benchmark track",
+                detail.slug
+            );
+            for track in detail.benchmarks {
+                assert!(!track.name.trim().is_empty());
+                assert!(!track.metric.trim().is_empty());
+                assert!(!track.target.trim().is_empty());
+                assert!(!track.comparator.trim().is_empty());
+            }
+        }
+    }
+
+    #[test]
+    fn only_published_detail_projects_have_detail_routes() {
+        let routed: BTreeSet<_> = PROJECTS
+            .iter()
+            .filter(|project| project_detail_route(project.slug).is_some())
+            .map(|project| project.slug)
+            .collect();
+        let detailed: BTreeSet<_> = PROJECT_DETAILS
+            .iter()
+            .map(|project| project.slug)
+            .collect();
+        assert_eq!(routed, detailed);
+    }
+}
