@@ -67,6 +67,7 @@ pub fn BenchmarksPage() -> impl IntoView {
                     </div>
                     <Callout>
                         <p><strong>"No SOTA claim yet: "</strong>"the project pages describe comparison plans and research targets. They do not claim that Luminous Dynamics currently beats the listed industry systems. That claim requires matched, independently checked measurements on the current revisions."</p>
+                        <a class="card-link" href="https://github.com/Luminous-Dynamics/luminousdynamics-io/blob/site/leptos-rebuild/docs/BENCHMARKS_AND_PARADIGM_SHIFTS.md" target="_blank" rel="noopener noreferrer">"Read the full benchmark strategy " <span aria-hidden="true">"↗"</span></a>
                     </Callout>
                 </div>
             </section>
