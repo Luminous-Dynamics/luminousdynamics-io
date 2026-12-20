@@ -11,9 +11,14 @@ pub fn PageMeta(
         <Title text=title.clone()/>
         <Meta name="description" content=description.clone()/>
         <Meta property="og:type" content="website"/>
-        <Meta property="og:title" content=title/>
-        <Meta property="og:description" content=description/>
+        <Meta property="og:site_name" content="Luminous Dynamics"/>
+        <Meta property="og:locale" content="en_US"/>
+        <Meta property="og:title" content=title.clone()/>
+        <Meta property="og:description" content=description.clone()/>
         <Meta property="og:url" content=canonical.clone()/>
+        <Meta name="twitter:card" content="summary"/>
+        <Meta name="twitter:title" content=title/>
+        <Meta name="twitter:description" content=description/>
         <HeadLink rel="canonical" href=canonical/>
     }
 }
