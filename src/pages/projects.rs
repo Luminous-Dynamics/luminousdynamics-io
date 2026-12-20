@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 
 use crate::components::{Callout, InfoCard, PageHero, PageMeta, ProjectCard, SiteLayout};
-use crate::content::PROJECTS;
+use crate::content::{PROJECTS, project_detail_route};
 
 #[component]
 pub fn ProjectsPage() -> impl IntoView {
@@ -61,15 +61,7 @@ pub fn ProjectsPage() -> impl IntoView {
                                 description=project.description
                                 href=project.repository
                                 link_label="Open source repository"
-                                detail_href=match project.slug {
-                                    "symthaea" => Some("/projects/symthaea/".to_string()),
-                                    "mycelix" => Some("/projects/mycelix/".to_string()),
-                                    "symtropy" => Some("/projects/symtropy/".to_string()),
-                                    "sol-atlas" => Some("/projects/sol-atlas/".to_string()),
-                                    "xenia" => Some("/projects/xenia/".to_string()),
-                                    "luminous-platform" => Some("/projects/luminous-platform/".to_string()),
-                                    _ => None,
-                                }
+                                detail_href=project_detail_route(project.slug)
                             />
                         }).collect_view()}
                     </div>
