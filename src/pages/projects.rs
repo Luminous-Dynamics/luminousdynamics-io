@@ -61,10 +61,16 @@ pub fn ProjectsPage() -> impl IntoView {
                                 description=project.description
                                 href=project.repository
                                 link_label="Open source repository"
+                                detail_href=match project.slug {
+                                    "symthaea" => Some("/projects/symthaea/".to_string()),
+                                    "mycelix" => Some("/projects/mycelix/".to_string()),
+                                    "symtropy" => Some("/projects/symtropy/".to_string()),
+                                    "sol-atlas" => Some("/projects/sol-atlas/".to_string()),
+                                    "xenia" => Some("/projects/xenia/".to_string()),
+                                    "luminous-platform" => Some("/projects/luminous-platform/".to_string()),
+                                    _ => None,
+                                }
                             />
-                            <a class="card-link project-deep-link" href=format!("/projects/{}/", project.slug)>
-                                "Read project deep dive →"
-                            </a>
                         }).collect_view()}
                     </div>
                     <Callout>
