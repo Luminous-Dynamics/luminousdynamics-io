@@ -1,13 +1,11 @@
 use leptos::prelude::*;
-use leptos_meta::{Meta, Title};
 
-use crate::components::{Callout, PageHero, SiteLayout};
+use crate::components::{Callout, PageHero, SiteLayout, PageMeta};
 
 #[component]
 pub fn LibraryPage() -> impl IntoView {
     view! {
-        <Title text="The Luminous Library — Luminous Dynamics"/>
-        <Meta name="description" content="A curated home for Luminous Dynamics philosophical writing, relational frameworks and historical project material."/>
+        <PageMeta title="The Luminous Library — Luminous Dynamics" description="A curated home for Luminous Dynamics philosophical writing, relational frameworks and historical project material." canonical="https://luminousdynamics.io/library/"/>
         <SiteLayout>
             <PageHero
                 eyebrow="Writing and archives"
