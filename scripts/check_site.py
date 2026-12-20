@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -247,11 +248,25 @@ def main() -> int:
         try:
             sitemap_root = ET.fromstring(sitemap)
             namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-            sitemap_urls = {
-                node.text.strip()
-                for node in sitemap_root.findall(f"{namespace}url/{namespace}loc")
-                if node.text and node.text.strip()
-            }
+            sitemap_entries = sitemap_root.findall(f"{namespace}url")
+            sitemap_urls = set()
+            for entry in sitemap_entries:
+                loc = entry.find(f"{namespace}loc")
+                lastmod = entry.find(f"{namespace}lastmod")
+                if loc is None or not loc.text or not loc.text.strip():
+                    failures.append("sitemap contains a URL entry without a location")
+                    continue
+                url = loc.text.strip()
+                if url in sitemap_urls:
+                    failures.append(f"sitemap contains a duplicate URL: {url}")
+                sitemap_urls.add(url)
+                if lastmod is None or not lastmod.text:
+                    failures.append(f"sitemap URL is missing lastmod: {url}")
+                else:
+                    try:
+                        date.fromisoformat(lastmod.text.strip())
+                    except ValueError:
+                        failures.append(f"sitemap URL has an invalid lastmod date: {url}")
         except ET.ParseError as error:
             failures.append(f"sitemap.xml is not well-formed XML: {error}")
     if "https://luminousdynamics.io/" not in sitemap_urls:
