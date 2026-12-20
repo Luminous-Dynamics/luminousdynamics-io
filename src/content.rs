@@ -120,13 +120,19 @@ pub fn project_detail_route(slug: &str) -> Option<String> {
     }
 }
 
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BenchmarkTrack {
     pub name: &'static str,
     pub metric: &'static str,
     pub target: &'static str,
     pub comparator: &'static str,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ComparatorReference {
+    pub name: &'static str,
+    pub url: &'static str,
+    pub comparison_note: &'static str,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -140,6 +146,7 @@ pub struct ProjectDetail {
     pub paradigm_shift: &'static str,
     pub industry_comparison: &'static str,
     pub benchmarks: &'static [BenchmarkTrack],
+    pub references: &'static [ComparatorReference],
     pub limitations: &'static str,
     pub next_frontier: &'static str,
     pub repository: &'static str,
@@ -311,6 +318,169 @@ const PLATFORM_BENCHMARKS: &[BenchmarkTrack] = &[
     },
 ];
 
+const SYMTHAEA_REFERENCES: &[ComparatorReference] = &[
+    ComparatorReference {
+        name: "SWE-bench Pro V2",
+        url: "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+        comparison_note: "Long-horizon repository engineering tasks. Pin the V2 task split, verifier and agent budget; retain task-level grades and cost.",
+    },
+    ComparatorReference {
+        name: "SWE-rebench V2",
+        url: "https://huggingface.co/collections/nebius/swe-rebench-v2",
+        comparison_note: "Fresh issue-derived software engineering tasks. Pin dataset revision, collection window and contamination policy.",
+    },
+    ComparatorReference {
+        name: "Terminal-Bench 4.0",
+        url: "https://www.tbench.ai/?version=4.0",
+        comparison_note: "Terminal and systems tasks. Symthaea's benchmark guide flags known verifier-integrity defects in the 4.0.0 release; preserve historical results but use independently adjudicated clean tasks.",
+    },
+    ComparatorReference {
+        name: "Symthaea benchmark guide",
+        url: "https://github.com/Luminous-Dynamics/symthaea/blob/a50a1dea807b0c7ddef0b6f631af68567b773aea/benches/BENCHMARK_GUIDE.md",
+        comparison_note: "Current benchmark registry status and explicit caveats. The guide says prior external registry paths are absent on that main revision.",
+    },
+];
+
+const MYCELIX_REFERENCES: &[ComparatorReference] = &[
+    ComparatorReference {
+        name: "Open Policy Agent",
+        url: "https://www.openpolicyagent.org/docs",
+        comparison_note: "General-purpose policy engine. Compare matched policy semantics and measure decision evaluation separately from effect enforcement.",
+    },
+    ComparatorReference {
+        name: "Cedar policy validation",
+        url: "https://docs.cedarpolicy.com/policies/validation.html",
+        comparison_note: "Schema-aware policy validation catches type, entity, action and attribute mismatches; it does not prove policy intent or remote-effect correctness.",
+    },
+    ComparatorReference {
+        name: "OpenFGA",
+        url: "https://openfga.dev/docs",
+        comparison_note: "Relationship-based authorization. Pin authorization model, datastore, cache and consistency options for fair comparison.",
+    },
+    ComparatorReference {
+        name: "OpenFGA query consistency",
+        url: "https://openfga.dev/blog/query-consistency-options-announcement",
+        comparison_note: "A concrete example of latency-versus-consistency trade-offs; benchmark cached and higher-consistency requests separately.",
+    },
+];
+
+const SYMTROPY_REFERENCES: &[ComparatorReference] = &[
+    ComparatorReference {
+        name: "Rapier",
+        url: "https://rapier.rs/docs/",
+        comparison_note: "Rust 2D/3D real-time rigid-body and collision engine. Compare only shared dimensional and feature subsets.",
+    },
+    ComparatorReference {
+        name: "Box2D",
+        url: "https://box2d.org/documentation/index",
+        comparison_note: "Mature 2D rigid-body solver and collision routines. Use as a specialized 2D reference, not as a generic N-dimensional baseline.",
+    },
+    ComparatorReference {
+        name: "Jolt Physics",
+        url: "https://github.com/jrouwe/JoltPhysics",
+        comparison_note: "Multi-core-friendly rigid-body simulation and collision detection; pin a specific release/commit for reproducible results.",
+    },
+    ComparatorReference {
+        name: "Bullet Physics",
+        url: "https://github.com/bulletphysics/bullet3",
+        comparison_note: "Widely used 3D collision detection and multi-physics SDK; compare matched scene semantics and solver settings.",
+    },
+    ComparatorReference {
+        name: "NVIDIA PhysX 5",
+        url: "https://nvidia-omniverse.github.io/PhysX/physx/latest/index.html",
+        comparison_note: "Current PhysX 5 SDK documentation. It is a 3D reference with different threading and platform assumptions.",
+    },
+];
+
+const SOL_ATLAS_REFERENCES: &[ComparatorReference] = &[
+    ComparatorReference {
+        name: "MATPOWER",
+        url: "https://matpower.org/",
+        comparison_note: "Power-system power-flow and OPF reference. Match exact formulation semantics, including DCMP conventions, taps and phase shifts.",
+    },
+    ComparatorReference {
+        name: "PGLib-OPF",
+        url: "https://github.com/power-grid-lib/pglib-opf",
+        comparison_note: "Standardized AC-OPF case library. Pin release and case identity; published baseline timings are historical context, not a current leaderboard.",
+    },
+    ComparatorReference {
+        name: "PowerModels.jl",
+        url: "https://github.com/lanl-ansi/PowerModels.jl",
+        comparison_note: "Common modeling framework for power flow and OPF formulations. Keep DCP, DCMP, AC and relaxation models on separate scoreboards.",
+    },
+    ComparatorReference {
+        name: "HiGHS",
+        url: "https://highs.dev/",
+        comparison_note: "Open LP, MIP and QP solver. Appropriate for supported convex formulations; not an AC-OPF nonlinear modeling system.",
+    },
+    ComparatorReference {
+        name: "Ipopt",
+        url: "https://www.coin-or.org/Ipopt/",
+        comparison_note: "Open nonlinear optimizer. Report local-solution status and independent feasibility/optimality checks; do not describe local NLP output as a global optimum.",
+    },
+    ComparatorReference {
+        name: "Gurobi Optimizer",
+        url: "https://docs.gurobi.com/projects/optimizer/en/current/",
+        comparison_note: "Commercial LP, QP and MIP comparator. Run matched workloads locally; vendor claims are not substitutes for the project's own evidence.",
+    },
+];
+
+const XENIA_REFERENCES: &[ComparatorReference] = &[
+    ComparatorReference {
+        name: "RustDesk",
+        url: "https://rustdesk.com/docs/en/",
+        comparison_note: "Working open-source remote desktop alternative. Compare connection success, media quality, user task completion and network conditions.",
+    },
+    ComparatorReference {
+        name: "MeshCentral",
+        url: "https://docs.meshcentral.com/",
+        comparison_note: "Self-hosted remote computer management platform with desktop, terminal and file-management workflows.",
+    },
+    ComparatorReference {
+        name: "Apache Guacamole",
+        url: "https://guacamole.apache.org/doc/gug/",
+        comparison_note: "Clientless HTML5 remote desktop gateway. Compare as a product-task baseline, not as proof of identical consent/effect security semantics.",
+    },
+    ComparatorReference {
+        name: "Open Policy Agent",
+        url: "https://www.openpolicyagent.org/docs",
+        comparison_note: "Matched policy-decision baseline for subject/action/resource/context decisions.",
+    },
+    ComparatorReference {
+        name: "Cedar policy validation",
+        url: "https://docs.cedarpolicy.com/policies/validation.html",
+        comparison_note: "Schema validation and policy diagnostics comparator; not remote effect-owner enforcement.",
+    },
+    ComparatorReference {
+        name: "OpenFGA",
+        url: "https://openfga.dev/docs",
+        comparison_note: "Relationship authorization comparator. Pin consistency and cache semantics.",
+    },
+];
+
+const PLATFORM_REFERENCES: &[ComparatorReference] = &[
+    ComparatorReference {
+        name: "NixOS manual",
+        url: "https://nixos.org/manual/nixos/stable/",
+        comparison_note: "Native declarative system configuration, generations and rollback reference for host-state and recovery tasks.",
+    },
+    ComparatorReference {
+        name: "Ansible",
+        url: "https://docs.ansible.com/projects/ansible/latest/",
+        comparison_note: "Agentless configuration and automation baseline. Compare idempotency, operator effort, drift and recovery under the same task envelope.",
+    },
+    ComparatorReference {
+        name: "Salt Project",
+        url: "https://docs.saltproject.io/en/latest/",
+        comparison_note: "Event-driven infrastructure and configuration management baseline for fleet operations and orchestration.",
+    },
+    ComparatorReference {
+        name: "Continuous OpsBench",
+        url: "https://github.com/Luminous-Dynamics/luminous-platform/tree/8b9f7bc2eeb1c9cea5da798b4e6994c2fac87332/research/continuous-opsbench-v0.1",
+        comparison_note: "The project's deterministic offline evaluator. Its own README says it evaluates supplied records and is not a live production agent benchmark.",
+    },
+];
+
 pub const PROJECT_DETAILS: &[ProjectDetail] = &[
     ProjectDetail {
         slug: "symthaea",
@@ -322,6 +492,7 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         paradigm_shift: "Move from a single intelligence or consciousness score toward a layered evidence model: representation quality, task capability, causal intervention, calibration, robustness and privacy properties are measured independently. A result should state exactly which mechanism caused an improvement and what alternative explanations were excluded.",
         industry_comparison: "The practical competition is not only against other cognitive architectures. It includes strong transformer/LLM agents, conventional vector and neural representations, task-specific reasoning systems and mature benchmark harnesses. Symthaea's benchmark guide itself warns that historical external benchmark registry paths are absent on its current main branch and that some widely used benchmark releases require verifier-integrity caveats. Every comparison therefore needs pinned task revisions and independent task adjudication.",
         benchmarks: SYMTHAEA_BENCHMARKS,
+        references: SYMTHAEA_REFERENCES,
         limitations: "The public source reports a mix of internally reproduced cryptographic primitives, measured single-machine loop telemetry, partially supported cognitive indicators and retracted leakage-inflated moral-reasoning figures. Its benchmark guide labels the ethics suite as placeholder work and warns that external suite paths previously referenced are not currently reproducible from that checkout. None of this establishes consciousness, AGI, medical validity or general capability.",
         next_frontier: "Restore and freeze a licensed external benchmark registry; establish clean held-out task sets; compare HDC/CfC mechanisms with simple and strong neural baselines; measure calibration and out-of-distribution behavior; run blinded independent replications; and attach every result to a content-addressed artifact bundle.",
         repository: "https://github.com/Luminous-Dynamics/symthaea",
@@ -340,6 +511,7 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         paradigm_shift: "Treat trust as a set of scoped, revocable, time-bounded claims with provenance and appeal—not as one reputation number or a vote that magically turns an assertion into truth. Preserve conflicting evidence and unresolved states instead of resolving them by convenience or majority.",
         industry_comparison: "Compare narrow capabilities against centralized authorization engines such as OPA, Cedar and OpenFGA; identity/credential standards and wallet stacks; conventional workflow systems; and federated-learning baselines. Holochain's agent-centric data model changes the trust and consistency assumptions, so comparisons must match the semantics rather than simply compare request latency.",
         benchmarks: MYCELIX_BENCHMARKS,
+        references: MYCELIX_REFERENCES,
         limitations: "The root README describes Mycelix as pre-alpha and says that substantially fewer clusters have real multi-agent integration coverage than unit-test coverage. Some README host references are legacy and should not be used as current service links. Repository test counts are not evidence of production safety or complete multi-agent behavior.",
         next_frontier: "Make a machine-readable maturity registry by cluster; create a canonical multi-agent test harness; freeze threat and authority corpora; measure revocation and dispute continuity under partitions and clock skew; and publish a per-cluster deployment and operator-readiness record.",
         repository: "https://github.com/Luminous-Dynamics/mycelix",
@@ -358,6 +530,7 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         paradigm_shift: "Make simulation assumptions explicit and extensible: geometry dimension, physical state and application-specific coupling should be separable. The valuable leap is not merely adding a 4D demo; it is giving researchers a reproducible way to test new couplings while preserving classical baselines, dimensional correctness and conservation/error reporting.",
         industry_comparison: "The conventional comparison set includes mature 2D/3D engines such as Box2D and Rapier, plus Bullet, Jolt and PhysX where problem classes match. These engines have years of production tuning. Symtropy's proposed differentiator is dimension-generic geometry, replay and configurable state coupling—not a present claim of superior speed or physical fidelity.",
         benchmarks: SYMTROPY_BENCHMARKS,
+        references: SYMTROPY_REFERENCES,
         limitations: "The README reports 827 tests and multiple crates, but those counts do not establish numerical robustness or industry-leading throughput. The architecture describes single-thread deterministic stepping and explicitly does not guarantee bitwise cross-platform equality. State-coupled or consciousness-inspired physics must be treated as a model hypothesis, not an established physical law.",
         next_frontier: "Build a matched engine-comparison harness with common scenes and tolerances; separate generic classical physics from optional research couplings; measure energy/momentum drift and CCD correctness before speed; then publish representative combined-world stress and long-session replay receipts.",
         repository: "https://github.com/Luminous-Dynamics/symtropy",
@@ -376,6 +549,7 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         paradigm_shift: "Move beyond a persuasive digital twin toward a decision system that can explain what is known, what is inferred, what is simulated, how stale each input is, and whether a decision remains stable under plausible alternative assumptions. The optimization target becomes time-to-qualified-solution: intake, model construction, solver output, independent verification and evidence receipt.",
         industry_comparison: "The energy optimization work records a comparator snapshot dated 17 November 2026: MATPOWER 8.1, PGLib-OPF v23.07, PowerModels.jl, HiGHS 1.15.1, Ipopt 3.14.4 and optional Gurobi 14.0. It carefully separates MATPOWER-compatible DCMP from other DC approximations and distinguishes DC-OPF, AC-OPF, security-constrained, distribution and physical validation. These version references must be rechecked before each new campaign.",
         benchmarks: SOL_ATLAS_BENCHMARKS,
+        references: SOL_ATLAS_REFERENCES,
         limitations: "The robust-decision report is explicitly a synthetic benchmark and research direction, not field performance. The energy optimization document is a benchmark contract and paradigm-shift plan, not a claim of state-of-the-art solver performance. Visualized sites may be planned, inferred or simulated and must not be represented as verified operating assets without source evidence.",
         next_frontier: "Turn the OPF benchmark contract into an executable, version-pinned matched panel; add independent primal/dual or exact-witness checking where appropriate; integrate temporal freshness and distributionally robust decision frontiers; and label every map feature by source, date, uncertainty and status.",
         repository: "https://github.com/Luminous-Dynamics/sol-atlas-leptos",
@@ -394,6 +568,7 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         paradigm_shift: "Evaluate remote access as a protected effect system, not just a working video stream. A policy decision is only the beginning: authority must bind to the exact session and action, be checked at the effect owner, be revocable, and leave a verifiable account of what actually happened. Unknown outcomes must not trigger blind retries.",
         industry_comparison: "The repository names RustDesk, MeshCentral and Apache Guacamole as working alternatives today. They are useful product-task comparators, but not assumed to have the same security semantics. For the narrower authorization decision track, compare OPA, Cedar and OpenFGA with matched policies and context.",
         benchmarks: XENIA_BENCHMARKS,
+        references: XENIA_REFERENCES,
         limitations: "The repository's own prominent notice says Xenia is pre-alpha and not usable as a product yet. The M1 authorization benchmark is a preregistration proposal with no comparative measurements. The pre-production gate document requires independent cryptographic review, cross-implementation test vectors, fuzzing and complete operational auditability before a production claim.",
         next_frontier: "Finish the effect-capable route inventory; run the preregistered positive/negative policy corpus; test real effect-owner enforcement and revocation under partition/restart; verify the consent ledger independently; and commission scoped external cryptographic/security review.",
         repository: "https://github.com/Luminous-Dynamics/xenia-peer",
@@ -412,6 +587,7 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         paradigm_shift: "Treat operations automation as a controlled, observable transaction rather than an agent with ambient shell access. Separate intent, authority, dispatch, participant effect, independent observation and recovery. The host must retain a viable boot and recovery path even when the management layer fails.",
         industry_comparison: "The relevant comparison set spans NixOS generations and rollback, Ansible, Salt, FleetDM and emerging operations-agent evaluators. These tools solve overlapping but not identical problems; compare matched workflows and authority boundaries, not overall feature lists. The repository's Continuous OpsBench is explicitly an offline deterministic evaluator, not a production agent benchmark.",
         benchmarks: PLATFORM_BENCHMARKS,
+        references: PLATFORM_REFERENCES,
         limitations: "The platform README lists multiple components at different maturity levels, including private/incubating work. The qualification-core prototype README explicitly says it is not yet an agent runner, production runtime gate or independent process boundary, and that its corpus is not frozen. Synthetic conformance tests must not be presented as production evidence.",
         next_frontier: "Connect deterministic offline evaluators to a process-separated runner; freeze and hash the task corpus; use participant-owned effect receipts and genuinely independent service observers; exercise recovery on disposable hosts; and make Nixward the only host transaction authority.",
         repository: "https://github.com/Luminous-Dynamics/luminous-platform",
