@@ -58,6 +58,7 @@ pub fn ResearchPage() -> impl IntoView {
                     <div class="callout">
                         <p><strong>"Reusable evidence record: "</strong>"projects can use a shared template to capture exact source revisions, inputs, configurations, execution receipts, pre-set thresholds, negative controls, review scope and limitations. It is a documentation contract, not a certification."</p>
                         <a class="card-link" href="https://github.com/Luminous-Dynamics/luminousdynamics-io/blob/master/docs/RESEARCH_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">"Read the research artifact record template " <span aria-hidden="true">"↗"</span></a>
+                        <a class="card-link" href="https://github.com/Luminous-Dynamics/luminousdynamics-io/blob/master/docs/schemas/research-artifact.schema.json" target="_blank" rel="noopener noreferrer">"Machine-readable JSON Schema " <span aria-hidden="true">"↗"</span></a>
                     </div>
 
                     <h2>"Research commitments"</h2>
