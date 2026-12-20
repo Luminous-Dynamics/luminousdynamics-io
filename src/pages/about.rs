@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::components::{PageHero, SiteLayout, PageMeta};
+use crate::components::{PageHero, PageMeta, SiteLayout};
 
 #[component]
 pub fn AboutPage() -> impl IntoView {
