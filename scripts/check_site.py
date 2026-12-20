@@ -7,6 +7,7 @@ import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
 import sys
 
 
@@ -239,15 +240,31 @@ def main() -> int:
             if target is not None and not target.is_file():
                 failures.append(f"{rel}: broken internal link {href} (expected {target.relative_to(output)})")
 
-    sitemap = (output / "sitemap.xml").read_text(encoding="utf-8") if (output / "sitemap.xml").is_file() else ""
-    if "https://luminousdynamics.io/" not in sitemap:
+    sitemap_path = output / "sitemap.xml"
+    sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.is_file() else ""
+    sitemap_urls: set[str] = set()
+    if sitemap:
+        try:
+            sitemap_root = ET.fromstring(sitemap)
+            namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            sitemap_urls = {
+                node.text.strip()
+                for node in sitemap_root.findall(f"{namespace}url/{namespace}loc")
+                if node.text and node.text.strip()
+            }
+        except ET.ParseError as error:
+            failures.append(f"sitemap.xml is not well-formed XML: {error}")
+    if "https://luminousdynamics.io/" not in sitemap_urls:
         failures.append("sitemap does not declare the canonical .io root")
-    for route in ROUTES:
-        if route == "/404.html":
-            continue
-        sitemap_url = f"https://luminousdynamics.io{route}"
-        if sitemap_url not in sitemap:
-            failures.append(f"sitemap is missing generated route: {sitemap_url}")
+    expected_sitemap_urls = {
+        f"https://luminousdynamics.io{route}"
+        for route in ROUTES
+        if route != "/404.html"
+    }
+    for sitemap_url in sorted(expected_sitemap_urls - sitemap_urls):
+        failures.append(f"sitemap is missing generated route: {sitemap_url}")
+    for sitemap_url in sorted(sitemap_urls - expected_sitemap_urls):
+        failures.append(f"sitemap contains a URL without a generated page: {sitemap_url}")
     for old_domain in OLD_DOMAINS:
         if old_domain in sitemap.lower():
             failures.append(f"sitemap references former domain {old_domain}")
