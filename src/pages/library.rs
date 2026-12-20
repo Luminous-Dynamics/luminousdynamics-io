@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::components::{Callout, PageHero, SiteLayout, PageMeta};
+use crate::components::{Callout, PageHero, PageMeta, SiteLayout};
 
 #[component]
 pub fn LibraryPage() -> impl IntoView {
