@@ -42,6 +42,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: luminousdynamics-io-dist
-          path: dist/
+          path: |
+            dist/
+            Cargo.lock
           if-no-files-found: error
           retention-days: 7
