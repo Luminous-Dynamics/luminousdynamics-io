@@ -1,0 +1,55 @@
+name: Site CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Build static Leptos site
+        run: cargo run --release
+
+      - name: Test project registry and evidence records
+        run: cargo test --locked
+
+      - name: Validate machine-readable research schema
+        run: python3 scripts/check_research_schema.py
+
+      - name: Validate generated routes, links and metadata
+        run: python3 scripts/check_site.py dist
+
+      - name: Upload generated site
+        uses: actions/upload-artifact@v4
+        with:
+          name: luminousdynamics-io-dist
+          path: |
+            dist/
+            Cargo.lock
+          if-no-files-found: error
+          retention-days: 7

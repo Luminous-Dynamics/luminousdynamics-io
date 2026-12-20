@@ -1,0 +1,79 @@
+name: Deploy Cloudflare Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, site/leptos-rebuild]
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "src/**"
+      - "static/**"
+      - "scripts/**"
+      - "wrangler.toml"
+      - ".github/workflows/cloudflare-pages.yml"
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Build static Leptos site
+        run: cargo run --release
+
+      - name: Test project registry and evidence records
+        run: cargo test --locked
+
+      - name: Validate machine-readable research schema
+        run: python3 scripts/check_research_schema.py
+
+      - name: Validate generated site
+        run: python3 scripts/check_site.py dist
+
+      - name: Check Cloudflare credentials
+        id: cloudflare
+        shell: bash
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -n "$CF_API_TOKEN" && -n "$CF_ACCOUNT_ID" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare deployment skipped: repository secrets are not configured."
+          fi
+
+      - name: Publish to Cloudflare Pages
+        if: steps.cloudflare.outputs.configured == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy dist --project-name luminousdynamics-io --branch=${{ github.ref == 'refs/heads/master' && 'master' || 'leptos-review' }}
+
+      - name: Report deployment not configured
+        if: steps.cloudflare.outputs.configured != 'true'
+        run: echo "Build and validation passed. No Cloudflare publish was attempted."

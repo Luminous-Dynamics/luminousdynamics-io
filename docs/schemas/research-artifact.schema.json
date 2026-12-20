@@ -1,0 +1,642 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/research-artifact.schema.json",
+  "title": "Luminous Dynamics Research Artifact Record",
+  "description": "Machine-readable, evidence-bounded record for a benchmark, experiment, engineering evaluation or reproducible claim. A valid record does not itself certify truth or independent reproduction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactId",
+    "title",
+    "recordedAt",
+    "evidenceMaturity",
+    "claim",
+    "source",
+    "method",
+    "runs",
+    "results",
+    "controls",
+    "limitations",
+    "reproduction"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "artifactId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 240
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "evidenceMaturity": {
+      "enum": [
+        "proposed",
+        "implemented",
+        "tested_internally",
+        "reproduced_internally",
+        "independently_reproduced",
+        "externally_reviewed",
+        "deployed_and_used"
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "hypothesis",
+        "primaryClaim",
+        "scope",
+        "nonClaims",
+        "falsificationConditions"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 10
+        },
+        "hypothesis": {
+          "type": "string",
+          "minLength": 10
+        },
+        "primaryClaim": {
+          "type": "string",
+          "minLength": 10
+        },
+        "intendedUse": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 10
+        },
+        "nonClaims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "falsificationConditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "release": {
+          "type": "string"
+        },
+        "dirtyTree": {
+          "type": "boolean",
+          "default": false
+        },
+        "lockfileSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "configurationSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "inputs",
+        "commands",
+        "baseline",
+        "thresholds"
+      ],
+      "properties": {
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "os",
+            "runtime",
+            "hardware"
+          ],
+          "properties": {
+            "os": {
+              "type": "string"
+            },
+            "runtime": {
+              "type": "string"
+            },
+            "compiler": {
+              "type": "string"
+            },
+            "hardware": {
+              "type": "string"
+            },
+            "threadCount": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/input"
+          },
+          "minItems": 1
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "baseline": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "thresholds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/threshold"
+          },
+          "minItems": 1
+        },
+        "preregistration": {
+          "type": "string",
+          "format": "uri"
+        },
+        "randomSeeds": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "stoppingRule": {
+          "type": "string"
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/run"
+      },
+      "minItems": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      },
+      "minItems": 1
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/control"
+      },
+      "minItems": 1
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      },
+      "minItems": 1
+    },
+    "reproduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instructions",
+        "status"
+      ],
+      "properties": {
+        "instructions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "status": {
+          "enum": [
+            "not_attempted",
+            "attempted",
+            "reproduced_internally",
+            "independently_reproduced",
+            "failed",
+            "blocked"
+          ]
+        },
+        "reproducer": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/history"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "source",
+        "integrity"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "licenseOrAuthority": {
+          "type": "string"
+        },
+        "integrity": {
+          "$ref": "#/$defs/sha256"
+        },
+        "preprocessing": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "threshold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "definition",
+        "unit",
+        "operator",
+        "value",
+        "fixedBeforeRun"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 5
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator": {
+          "enum": [
+            "<",
+            "<=",
+            "=",
+            "!=",
+            ">=",
+            ">",
+            "within",
+            "boolean"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "boolean"
+          ]
+        },
+        "fixedBeforeRun": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "sourceRevision",
+        "startedAt",
+        "exitStatus"
+      ],
+      "properties": {
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "exitStatus": {
+          "type": "integer"
+        },
+        "rawOutput": {
+          "type": "string",
+          "format": "uri"
+        },
+        "rawOutputSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "value",
+        "unit",
+        "status"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "boolean"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baselineValue": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "boolean"
+          ]
+        },
+        "uncertainty": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked",
+            "skipped",
+            "cancelled",
+            "not_run",
+            "invalid",
+            "inconclusive"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "positive",
+            "negative",
+            "adversarial",
+            "boundary",
+            "ablation",
+            "sensitivity",
+            "failure_injection",
+            "leakage_check",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "blocked",
+            "not_run",
+            "not_applicable"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "format": "uri"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "independence",
+        "scope",
+        "revision"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "methodological",
+            "security",
+            "scientific",
+            "legal",
+            "accessibility",
+            "operational",
+            "other"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "independence": {
+          "enum": [
+            "internal",
+            "external",
+            "unaffiliated",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 5
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "findings": {
+          "type": "string"
+        },
+        "report": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "revision",
+        "change",
+        "reason"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "change": {
+          "type": "string",
+          "minLength": 5
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 5
+        },
+        "effectOnPreviousClaims": {
+          "enum": [
+            "none",
+            "narrowed",
+            "withdrawn",
+            "corrected",
+            "unknown"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,464 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luminous Dynamics Developer Portal - Build Sacred Technology</title>
-    <meta name="description" content="APIs, SDKs, and tools for building consciousness-first applications. Terra Atlas API, Luminous Nix, Mycelix Protocol.">
-    
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Luminous Dynamics Developer Portal">
-    <meta property="og:description" content="Build consciousness-first technology with our APIs and tools">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://luminousdynamics.io">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="stylesheet" href="styles/syntax.css">
-    
-    <!-- Prism for syntax highlighting -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luminous Dynamics — Site transition</title>
+  <meta name="description" content="Luminous Dynamics is rebuilding its public website as a Leptos research and engineering site.">
+  <link rel="canonical" href="https://luminousdynamics.io/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#101c2d">
+  <style>
+    :root{--navy:#101c2d;--ink:#17283e;--muted:#62758a;--gold:#d7b37b;--line:#dce4eb}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:#f3f6f8;color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(840px,100%);padding:clamp(28px,5vw,56px);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 46px rgba(15,32,51,.07)}
+    .mark{display:inline-grid;place-items:center;width:42px;height:42px;margin-bottom:22px;border:1px solid var(--gold);border-radius:12px;color:#9a7746;font-size:12px;font-weight:800;letter-spacing:.12em}
+    .eyebrow{color:#90764f;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1{margin:.4rem 0 1rem;font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.05em}
+    p{color:var(--muted)}
+    .notice{margin:24px 0;padding:18px 20px;border-left:3px solid var(--gold);border-radius:8px;background:#f7f5f0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+    .card{padding:15px 17px;border:1px solid var(--line);border-radius:12px}
+    .card strong{display:block;margin-bottom:4px}
+    .card span{display:block;color:var(--muted);font-size:12px}
+    a{color:#426b88;font-weight:700}
+    .cta{display:inline-block;margin-top:25px;padding:12px 17px;border-radius:9px;background:var(--navy);color:#fff;text-decoration:none}
+    footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:#8492a1;font-size:12px}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="site-header">
-        <nav class="nav-container">
-            <div class="nav-brand">
-                <a href="/" class="brand-link">
-                    <span class="brand-icon">⚡</span>
-                    <span class="brand-text">luminous<span class="brand-accent">.io</span></span>
-                </a>
-            </div>
-            
-            <div class="nav-menu">
-                <a href="#apis" class="nav-link">APIs</a>
-                <a href="#tools" class="nav-link">Tools</a>
-                <a href="#docs" class="nav-link">Docs</a>
-                <a href="#playground" class="nav-link">Playground</a>
-                <a href="https://github.com/Luminous-Dynamics" class="nav-link nav-github">
-                    <svg class="github-icon" viewBox="0 0 16 16" width="20" height="20">
-                        <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-                    </svg>
-                </a>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="title-line">Build Sacred Technology</span>
-                <span class="title-accent">That Serves Consciousness</span>
-            </h1>
-            <p class="hero-description">
-                APIs, SDKs, and tools for developers building the future of human-computer interaction
-            </p>
-            <div class="hero-actions">
-                <button class="btn btn-primary" onclick="scrollToSection('quickstart')">
-                    <span class="btn-icon">⚡</span>
-                    Quick Start
-                </button>
-                <button class="btn btn-secondary" onclick="scrollToSection('apis')">
-                    <span class="btn-icon">📖</span>
-                    Explore APIs
-                </button>
-            </div>
-            
-            <!-- Open Source Badges (live data from GitHub, not simulated) -->
-            <div class="status-bar">
-                <a class="status-item" href="https://github.com/Luminous-Dynamics" target="_blank" rel="noopener">
-                    <img src="https://img.shields.io/github/followers/Luminous-Dynamics?label=followers&style=social" alt="GitHub followers" height="20">
-                </a>
-                <span class="status-item status-label">Open source · early stage · in active development</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Quick Start Section -->
-    <section id="quickstart" class="section section-dark">
-        <div class="container">
-            <h2 class="section-title">Quick Start</h2>
-            <p class="section-subtitle">Get started in under 5 minutes</p>
-            
-            <div class="quickstart-grid">
-                <!-- Terra Atlas Quick Start -->
-                <div class="quickstart-card">
-                    <h3>Terra Atlas API</h3>
-                    <p>Access 4M+ renewable energy sites</p>
-                    <div class="code-block">
-                        <pre><code class="language-bash"># Install SDK
-npm install @luminous/terra-atlas
-
-# Make your first request
-curl https://api.luminousdynamics.io/v1/sites \
-  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
-                    </div>
-                    <a href="/docs/terra-atlas" class="card-link">Full Documentation →</a>
-                </div>
-
-                <!-- Luminous Nix Quick Start -->
-                <div class="quickstart-card">
-                    <h3>Luminous Nix</h3>
-                    <p>Natural language NixOS operations</p>
-                    <div class="code-block">
-                        <pre><code class="language-python"># Install
-pip install luminous-nix
-
-# Use natural language
-from luminous_nix import ask
-result = ask("install firefox")
-print(result.success)</code></pre>
-                    </div>
-                    <a href="/docs/luminous-nix" class="card-link">Full Documentation →</a>
-                </div>
-
-                <!-- Mycelix Protocol Quick Start -->
-                <div class="quickstart-card">
-                    <h3>Mycelix Protocol</h3>
-                    <p>P2P consciousness networking</p>
-                    <div class="code-block">
-                        <pre><code class="language-javascript">// Connect to network
-import { Mycelix } from '@luminous/mycelix';
-
-const node = new Mycelix();
-await node.connect();
-node.on('peer', peer => {
-  console.log('Connected:', peer.id);
-});</code></pre>
-                    </div>
-                    <a href="/docs/mycelix" class="card-link">Full Documentation →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- APIs Section -->
-    <section id="apis" class="section">
-        <div class="container">
-            <h2 class="section-title">Available APIs</h2>
-            <p class="section-subtitle">Projects and prototypes we're building in the open — check each repo for current status</p>
-            
-            <div class="api-grid">
-                <!-- Terra Atlas API -->
-                <div class="api-card">
-                    <div class="api-header">
-                        <h3>Terra Atlas API</h3>
-                        <span class="api-version">v1.0</span>
-                    </div>
-                    <p class="api-description">
-                        Comprehensive renewable energy data API with real-time project information
-                    </p>
-                    <div class="api-features">
-                        <div class="feature">✓ 4M+ energy sites</div>
-                        <div class="feature">✓ Real-time pricing</div>
-                        <div class="feature">✓ Investment analytics</div>
-                        <div class="feature">✓ WebSocket streaming</div>
-                    </div>
-                    <div class="api-actions">
-                        <a href="/docs/terra-atlas/api" class="btn btn-small">API Docs</a>
-                        <button class="btn btn-small btn-outline" onclick="openPlayground('terra')">Try It</button>
-                    </div>
-                </div>
-
-                <!-- Luminous Nix API -->
-                <div class="api-card">
-                    <div class="api-header">
-                        <h3>Luminous Nix API</h3>
-                        <span class="api-version">v0.4</span>
-                    </div>
-                    <p class="api-description">
-                        Natural language interface for NixOS system operations
-                    </p>
-                    <div class="api-features">
-                        <div class="feature">✓ 100+ languages (design target)</div>
-                        <div class="feature">✓ Semantic understanding</div>
-                        <div class="feature">✓ Safe execution</div>
-                    </div>
-                    <div class="api-actions">
-                        <a href="/docs/luminous-nix/api" class="btn btn-small">API Docs</a>
-                        <button class="btn btn-small btn-outline" onclick="openPlayground('nix')">Try It</button>
-                    </div>
-                </div>
-
-                <!-- Sacred Bridge API -->
-                <div class="api-card">
-                    <div class="api-header">
-                        <h3>Sacred Bridge</h3>
-                        <span class="api-version">v2.0</span>
-                    </div>
-                    <p class="api-description">
-                        Unified consciousness bus for service coordination
-                    </p>
-                    <div class="api-features">
-                        <div class="feature">✓ Event streaming</div>
-                        <div class="feature">✓ Service mesh</div>
-                        <div class="feature">✓ State sync</div>
-                        <div class="feature">✓ GraphQL support</div>
-                    </div>
-                    <div class="api-actions">
-                        <a href="/docs/sacred-bridge/api" class="btn btn-small">API Docs</a>
-                        <button class="btn btn-small btn-outline" onclick="openPlayground('bridge')">Try It</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Playground -->
-    <section id="playground" class="section section-dark">
-        <div class="container">
-            <h2 class="section-title">Interactive Playground</h2>
-            <p class="section-subtitle">Test our APIs directly in your browser</p>
-            
-            <div class="playground-container">
-                <div class="playground-tabs">
-                    <button class="tab active" data-api="terra">Terra Atlas</button>
-                    <button class="tab" data-api="nix">Luminous Nix</button>
-                    <button class="tab" data-api="bridge">Sacred Bridge</button>
-                </div>
-                
-                <div class="playground-content">
-                    <div class="playground-editor">
-                        <div class="editor-header">
-                            <span>Request</span>
-                            <button class="btn-copy" onclick="copyCode()">Copy</button>
-                        </div>
-                        <div class="editor-body">
-                            <pre><code id="playground-code" class="language-javascript">// Terra Atlas - Find renewable energy sites
-const response = await fetch('https://api.luminousdynamics.io/v1/sites', {
-  method: 'GET',
-  headers: {
-    'Authorization': 'Bearer demo_key_xyz',
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    type: 'solar',
-    minCapacity: 1000, // kW
-    location: {
-      lat: 40.7128,
-      lng: -74.0060,
-      radius: 50 // km
-    }
-  })
-});
-
-const data = await response.json();
-console.log(data);</code></pre>
-                        </div>
-                    </div>
-                    
-                    <div class="playground-output">
-                        <div class="output-header">
-                            <span>Response</span>
-                            <span class="status-badge status-200">200 OK</span>
-                        </div>
-                        <div class="output-body">
-                            <pre><code id="playground-output" class="language-json">{
-  "status": "success",
-  "data": {
-    "sites": [
-      {
-        "id": "site_001",
-        "name": "Brooklyn Solar Garden",
-        "type": "solar",
-        "capacity": 2500,
-        "location": {
-          "lat": 40.6782,
-          "lng": -73.9442
-        },
-        "metrics": {
-          "roi": "14.2%",
-          "co2_offset": "1,250 tons/year"
-        }
-      }
-    ],
-    "total": 17,
-    "page": 1
-  },
-  "meta": {
-    "response_time": "12ms",
-    "api_version": "1.0"
-  }
-}</code></pre>
-                        </div>
-                    </div>
-                    
-                    <button class="btn btn-primary btn-run" onclick="runPlayground()">
-                        <span class="btn-icon">▶</span>
-                        Run Request
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Developer Tools -->
-    <section id="tools" class="section">
-        <div class="container">
-            <h2 class="section-title">Developer Tools</h2>
-            <p class="section-subtitle">Everything you need to build and deploy</p>
-            
-            <div class="tools-grid">
-                <!-- SDKs -->
-                <div class="tool-card">
-                    <div class="tool-icon">📦</div>
-                    <h3>SDKs</h3>
-                    <p>Native libraries for all major languages</p>
-                    <div class="tool-languages">
-                        <span class="lang">JavaScript</span>
-                        <span class="lang">Python</span>
-                        <span class="lang">Go</span>
-                        <span class="lang">Rust</span>
-                        <span class="lang">Java</span>
-                    </div>
-                    <a href="/sdks" class="tool-link">Browse SDKs →</a>
-                </div>
-
-                <!-- CLI Tools -->
-                <div class="tool-card">
-                    <div class="tool-icon">⚡</div>
-                    <h3>CLI Tools</h3>
-                    <p>Command-line interfaces for rapid development</p>
-                    <div class="code-snippet">
-                        <code>npm install -g @luminous/cli</code>
-                    </div>
-                    <a href="/cli" class="tool-link">Install CLI →</a>
-                </div>
-
-                <!-- Docker Images -->
-                <div class="tool-card">
-                    <div class="tool-icon">🐳</div>
-                    <h3>Docker Images</h3>
-                    <p>Pre-configured containers for all services</p>
-                    <div class="code-snippet">
-                        <code>docker pull luminous/terra-atlas</code>
-                    </div>
-                    <a href="/docker" class="tool-link">View Images →</a>
-                </div>
-
-                <!-- Nix Flakes -->
-                <div class="tool-card">
-                    <div class="tool-icon">❄️</div>
-                    <h3>Nix Flakes</h3>
-                    <p>Reproducible development environments</p>
-                    <div class="code-snippet">
-                        <code>nix develop github:luminous/dev</code>
-                    </div>
-                    <a href="/nix" class="tool-link">Get Flakes →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Open Source -->
-    <section class="section section-dark">
-        <div class="container">
-            <h2 class="section-title">Open Source</h2>
-            <p class="section-subtitle">Everything here is early-stage and developed in the open. See real, current activity on GitHub — not a simulated feed.</p>
-
-            <div class="activity-container">
-                <div class="docs-grid">
-                    <a href="https://github.com/Luminous-Dynamics/luminous-nix" class="docs-card" target="_blank" rel="noopener">
-                        <h3>Luminous Nix</h3>
-                        <p>Natural-language NixOS interface</p>
-                        <img src="https://img.shields.io/github/stars/Luminous-Dynamics/luminous-nix?style=social" alt="luminous-nix GitHub stars" height="20">
-                    </a>
-                    <a href="https://github.com/Luminous-Dynamics/symthaea" class="docs-card" target="_blank" rel="noopener">
-                        <h3>Symthaea</h3>
-                        <p>Consciousness-first cognitive architecture</p>
-                        <img src="https://img.shields.io/github/stars/Luminous-Dynamics/symthaea?style=social" alt="symthaea GitHub stars" height="20">
-                    </a>
-                    <a href="https://github.com/Luminous-Dynamics" class="docs-card" target="_blank" rel="noopener">
-                        <h3>All Repositories</h3>
-                        <p>Browse commits, releases, and issues directly on GitHub</p>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Documentation Links -->
-    <section id="docs" class="section">
-        <div class="container">
-            <h2 class="section-title">Documentation</h2>
-            <p class="section-subtitle">Comprehensive guides and references</p>
-            
-            <div class="docs-grid">
-                <a href="/docs/getting-started" class="docs-card">
-                    <h3>Getting Started</h3>
-                    <p>Quick start guides and tutorials</p>
-                </a>
-                <a href="/docs/api-reference" class="docs-card">
-                    <h3>API Reference</h3>
-                    <p>Complete API documentation</p>
-                </a>
-                <a href="/docs/examples" class="docs-card">
-                    <h3>Examples</h3>
-                    <p>Sample code and use cases</p>
-                </a>
-                <a href="/docs/best-practices" class="docs-card">
-                    <h3>Best Practices</h3>
-                    <p>Design patterns and architecture</p>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Products</h4>
-                    <a href="https://terra.luminousdynamics.io">Terra Atlas</a>
-                    <a href="https://nixforhumanity.org">Luminous Nix</a>
-                    <a href="https://mycelix.net">Mycelix Network</a>
-                    <a href="https://infin.love">Sacred Economics</a>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Developers</h4>
-                    <a href="/docs">Documentation</a>
-                    <a href="/apis">API Reference</a>
-                    <a href="/sdks">SDKs</a>
-                    <a href="/status">System Status</a>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Community</h4>
-                    <a href="https://github.com/Luminous-Dynamics">GitHub</a>
-                    <a href="/discord">Discord</a>
-                    <a href="/contributing">Contributing</a>
-                    <a href="/code-of-conduct">Code of Conduct</a>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Organization</h4>
-                    <a href="https://luminousdynamics.org">About Us</a>
-                    <a href="https://luminousdynamics.org/philosophy">Philosophy</a>
-                    <a href="mailto:dev@luminousdynamics.io">Contact</a>
-                    <a href="/privacy">Privacy Policy</a>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>© 2025 Luminous Dynamics - Building consciousness-first technology</p>
-                <p class="footer-meta">All APIs use <a href="/sacred-reciprocity-license">Sacred Reciprocity License</a></p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="js/main.js"></script>
+<main>
+  <div class="mark" aria-hidden="true">LD</div>
+  <p class="eyebrow">Independent research · Open systems engineering</p>
+  <h1>Verifiable systems. Shared infrastructure. Human flourishing.</h1>
+  <p>Luminous Dynamics develops open-source research across cognitive architectures, decentralized coordination, reproducible computing and simulation.</p>
+  <div class="notice">
+    <strong>Website transition in progress.</strong>
+    The full multi-page website is built with Leptos and is being moved to Cloudflare Pages. This small page is a temporary continuity fallback while the domain cutover is completed. It is not the Leptos application source.
+  </div>
+  <div class="grid">
+    <a class="card" href="https://github.com/Luminous-Dynamics/symthaea"><strong>Symthaea</strong><span>Cognitive architecture and verifiable cognitive-systems research.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/mycelix"><strong>Mycelix</strong><span>Decentralized coordination, identity and commons infrastructure.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/symtropy"><strong>Symtropy</strong><span>N-dimensional mathematics, geometry and simulation.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/luminous-platform"><strong>Sovereign computing</strong><span>Reproducible infrastructure and safer system operations.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/xenia-peer"><strong>Xenia</strong><span>Consent-first peer-to-peer remote sessions; pre-alpha.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/sol-atlas-leptos"><strong>Sol Atlas</strong><span>Energy infrastructure and transition-scenario visualization.</span></a>
+  </div>
+  <a class="cta" href="https://luminousdynamics.io/">Refresh the canonical site ↗</a>
+  <p>Research, evidence, funding and principles pages will be available on the Leptos site after Cloudflare Pages cutover.</p>
+  <footer>© 2026 Luminous Dynamics · Truth · Dignity · Flourishing · Sovereignty</footer>
+</main>
 </body>
 </html>
