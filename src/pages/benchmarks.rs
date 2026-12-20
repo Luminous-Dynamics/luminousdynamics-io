@@ -67,7 +67,7 @@ pub fn BenchmarksPage() -> impl IntoView {
                         <InfoCard
                             eyebrow="REPRODUCIBILITY"
                             title="Complete traceable reruns"
-                            description="For stochastic experiments, target at least 10 independent seeds where practical. For runtime/performance comparisons, use at least 30 paired runs on pinned hardware. Publish all runs, uncertainty, exclusions and exact artifacts."
+                            description="For stochastic experiments, use a power analysis and at least 10 independent seeds as a floor, not automatic proof. For runtime comparisons, use at least 30 paired runs for median estimates; target at least 200 runs for p95 and 1,000 for p99 where those tails drive the claim. Publish bootstrap intervals, all runs, exclusions and exact artifacts."
                         />
                         <InfoCard
                             eyebrow="CORRECTNESS"
