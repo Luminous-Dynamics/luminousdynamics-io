@@ -48,9 +48,30 @@ class PageParser(HTMLParser):
         self._in_script = False
         self._script_attrs: dict[str, str] = {}
         self._script_body = ""
+        self.html_lang = ""
+        self.main_ids: list[str] = []
+        self.h1_count = 0
+        self.skip_links: list[str] = []
+        self.images_missing_alt: list[str] = []
+        self.blank_links_missing_noopener: list[str] = []
+        self.ids_seen: set[str] = set()
+        self.duplicate_ids: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_map = {key.lower(): value or "" for key, value in attrs}
+        element_id = attrs_map.get("id", "")
+        if element_id:
+            if element_id in self.ids_seen:
+                self.duplicate_ids.append(element_id)
+            self.ids_seen.add(element_id)
+        if tag == "html":
+            self.html_lang = attrs_map.get("lang", "")
+        elif tag == "main":
+            self.main_ids.append(element_id)
+        elif tag == "h1":
+            self.h1_count += 1
+        elif tag == "img" and "alt" not in attrs_map:
+            self.images_missing_alt.append(attrs_map.get("src", "<image without src>"))
         if tag == "title":
             self.title_depth += 1
         elif tag == "meta":
@@ -72,6 +93,12 @@ class PageParser(HTMLParser):
             href = attrs_map.get("href", "")
             if href:
                 self.links.append(href)
+            if href == "#main-content":
+                self.skip_links.append(href)
+            if attrs_map.get("target", "").lower() == "_blank":
+                rel_tokens = set(attrs_map.get("rel", "").lower().split())
+                if "noopener" not in rel_tokens:
+                    self.blank_links_missing_noopener.append(href or "<anchor without href>")
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title" and self.title_depth:
@@ -129,6 +156,7 @@ def main() -> int:
     if not html_files:
         failures.append("no HTML pages were generated")
 
+    page_titles: dict[str, str] = {}
     for page in html_files:
         text = page.read_text(encoding="utf-8")
         lower_text = text.lower()
@@ -150,7 +178,26 @@ def main() -> int:
         for script_attrs, script_body in parsed.scripts:
             if script_attrs.get("src") or script_body not in allowed_leptos_markers:
                 failures.append(f"{rel}: unexpected or non-empty script element: attrs={script_attrs}, body={script_body[:120]!r}")
+        if parsed.html_lang.lower() != "en":
+            failures.append(f"{rel}: expected <html lang=\"en\">")
+        if len(parsed.main_ids) != 1 or parsed.main_ids[0] != "main-content":
+            failures.append(f"{rel}: expected one main landmark with id=main-content")
+        if parsed.h1_count != 1:
+            failures.append(f"{rel}: expected exactly one primary h1, found {parsed.h1_count}")
+        if not parsed.skip_links:
+            failures.append(f"{rel}: missing skip link to #main-content")
+        for image_src in parsed.images_missing_alt:
+            failures.append(f"{rel}: image is missing an alt attribute: {image_src}")
+        for href in parsed.blank_links_missing_noopener:
+            failures.append(f"{rel}: target=\"_blank\" link lacks rel=\"noopener\": {href}")
+        for duplicate_id in parsed.duplicate_ids:
+            failures.append(f"{rel}: duplicate element id: {duplicate_id}")
+
         title = " ".join(parsed.title_parts).strip()
+        if title and title in page_titles:
+            failures.append(f"{rel}: duplicate page title also used by {page_titles[title]}")
+        elif title:
+            page_titles[title] = rel
         if not title:
             failures.append(f"{rel}: missing page title")
         if not parsed.description.strip():
