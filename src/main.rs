@@ -4,7 +4,7 @@ mod content;
 mod pages;
 
 use leptos::prelude::LeptosOptions;
-use leptos_static::{add_404, generate_static_files_list, StaticRouteGenerator};
+use leptos_static::{StaticRouteGenerator, add_404, generate_static_files_list};
 use std::path::{Path, PathBuf};
 use std::{fs, io};
 
