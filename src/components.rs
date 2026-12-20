@@ -47,6 +47,7 @@ pub fn SiteHeader() -> impl IntoView {
                 <nav class="nav-links" aria-label="Main navigation">
                     <a href="/projects/">"Projects"</a>
                     <a href="/research/">"Research"</a>
+                    <a href="/benchmarks/">"Benchmarks"</a>
                     <a href="/funding/">"Funding"</a>
                     <a href="/principles/">"Principles"</a>
                     <a href="/library/">"Library"</a>
@@ -75,6 +76,7 @@ pub fn SiteFooter() -> impl IntoView {
                 <nav class="footer-links" aria-label="Footer navigation">
                     <a href="/projects/">"Projects"</a>
                     <a href="/research/">"Research"</a>
+                    <a href="/benchmarks/">"Benchmarks"</a>
                     <a href="/funding/">"Funding"</a>
                     <a href="/principles/">"Principles"</a>
                     <a href="/library/">"Library"</a>
