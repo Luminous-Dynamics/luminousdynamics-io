@@ -23,6 +23,7 @@ pub fn HomePage() -> impl IntoView {
                         <div class="hero-actions">
                             <a class="button button-primary" href="/projects/">"Explore the work " <span aria-hidden="true">"→"</span></a>
                             <a class="button button-quiet" href="/funding/">"Fund independent research"</a>
+                            <a class="button button-quiet" href="/benchmarks/">"Benchmark strategy"</a>
                         </div>
                         <div class="hero-notes" aria-label="Working principles">
                             <span>"Open source"</span>
@@ -101,7 +102,7 @@ pub fn HomePage() -> impl IntoView {
                     </div>
                     <div class="project-list">
                         {featured_projects().map(|project| view! {
-                            <a class="project-row" href=project.repository>
+                            <a class="project-row" href=format!("/projects/{}/", project.slug)>
                                 <span class="project-type">{project.category}</span>
                                 <strong>{project.name}</strong>
                                 <span>{project.description}</span>
@@ -122,6 +123,7 @@ pub fn HomePage() -> impl IntoView {
                             "A useful idea is only the beginning. We want every important claim to connect to code, a test, an experiment or an independently reviewable result."
                         </p>
                         <a class="text-link" href="/research/">"Our research and evidence standards " <span aria-hidden="true">"→"</span></a>
+                        <a class="text-link" href="/benchmarks/">"How we compare against the state of the art " <span aria-hidden="true">"→"</span></a>
                     </div>
                     <ol class="method-steps">
                         <li><span>"01"</span><div><strong>"Define the question"</strong><p>"State the hypothesis, scope, assumptions and failure conditions."</p></div></li>
