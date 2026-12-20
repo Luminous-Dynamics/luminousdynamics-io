@@ -8,7 +8,7 @@ This repository builds a multi-page website with **Leptos 0.8** and **leptos_sta
 
 - Rust and Leptos components are the source for every first-party page.
 - leptos_static renders the declared routes to static HTML during the build.
-- No Node package manager, database, API server or long-lived Rust process is required to serve public pages.
+- No Node package manager, database, API server or long-lived Rust process is required to serve public pages. Leptos emits only two empty SSR resource-state markers; the validator rejects external scripts or any non-empty application script, and the response CSP blocks script execution.
 - Cloudflare Pages serves the generated site, with response headers and redirects in static/.
 - Product applications remain in their own repositories and deployments. This site is the organizational front door, not a replacement runtime for Symthaea, Mycelix, Sol Atlas, Pulse, Praxis or Xenia.
 
