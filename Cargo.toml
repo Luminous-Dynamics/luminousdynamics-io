@@ -6,7 +6,7 @@ publish = false
 description = "The Luminous Dynamics public website, statically rendered with Leptos."
 
 [dependencies]
-leptos = { version = "0.8.23", features = ["ssr"] }
+leptos = { version = "0.8", features = ["ssr"] }
 leptos_meta = { version = "0.8.23", features = ["ssr"] }
 leptos_router = { version = "0.8.23", features = ["ssr"] }
 leptos_static = "0.8.2"
