@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luminous Dynamics — Site transition</title>
+  <meta name="description" content="Luminous Dynamics is rebuilding its public website as a Leptos research and engineering site.">
+  <link rel="canonical" href="https://luminousdynamics.io/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#101c2d">
+  <style>
+    :root{--navy:#101c2d;--ink:#17283e;--muted:#62758a;--gold:#d7b37b;--line:#dce4eb}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:#f3f6f8;color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(840px,100%);padding:clamp(28px,5vw,56px);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 46px rgba(15,32,51,.07)}
+    .mark{display:inline-grid;place-items:center;width:42px;height:42px;margin-bottom:22px;border:1px solid var(--gold);border-radius:12px;color:#9a7746;font-size:12px;font-weight:800;letter-spacing:.12em}
+    .eyebrow{color:#90764f;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1{margin:.4rem 0 1rem;font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.05em}
+    p{color:var(--muted)}
+    .notice{margin:24px 0;padding:18px 20px;border-left:3px solid var(--gold);border-radius:8px;background:#f7f5f0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+    .card{padding:15px 17px;border:1px solid var(--line);border-radius:12px}
+    .card strong{display:block;margin-bottom:4px}
+    .card span{display:block;color:var(--muted);font-size:12px}
+    a{color:#426b88;font-weight:700}
+    .cta{display:inline-block;margin-top:25px;padding:12px 17px;border-radius:9px;background:var(--navy);color:#fff;text-decoration:none}
+    footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:#8492a1;font-size:12px}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">LD</div>
+  <p class="eyebrow">Independent research · Open systems engineering</p>
+  <h1>Verifiable systems. Shared infrastructure. Human flourishing.</h1>
+  <p>Luminous Dynamics develops open-source research across cognitive architectures, decentralized coordination, reproducible computing and simulation.</p>
+  <div class="notice">
+    <strong>Website transition in progress.</strong>
+    The full multi-page website is built with Leptos and is being moved to Cloudflare Pages. This small page is a temporary continuity fallback while the domain cutover is completed. It is not the Leptos application source.
+  </div>
+  <div class="grid">
+    <a class="card" href="https://github.com/Luminous-Dynamics/symthaea"><strong>Symthaea</strong><span>Cognitive architecture and verifiable cognitive-systems research.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/mycelix"><strong>Mycelix</strong><span>Decentralized coordination, identity and commons infrastructure.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/symtropy"><strong>Symtropy</strong><span>N-dimensional mathematics, geometry and simulation.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/luminous-platform"><strong>Sovereign computing</strong><span>Reproducible infrastructure and safer system operations.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/xenia-peer"><strong>Xenia</strong><span>Consent-first peer-to-peer remote sessions; pre-alpha.</span></a>
+    <a class="card" href="https://github.com/Luminous-Dynamics/sol-atlas-leptos"><strong>Sol Atlas</strong><span>Energy infrastructure and transition-scenario visualization.</span></a>
+  </div>
+  <a class="cta" href="https://luminousdynamics.io/">Refresh the canonical site ↗</a>
+  <p>Research, evidence, funding and principles pages will be available on the Leptos site after Cloudflare Pages cutover.</p>
+  <footer>© 2026 Luminous Dynamics · Truth · Dignity · Flourishing · Sovereignty</footer>
+</main>
+</body>
+</html>
