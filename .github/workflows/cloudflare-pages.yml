@@ -3,7 +3,7 @@ name: Deploy Cloudflare Pages
 on:
   workflow_dispatch:
   push:
-    branches: [master]
+    branches: [master, site/leptos-rebuild]
     paths:
       - "Cargo.toml"
       - "Cargo.lock"
@@ -63,7 +63,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy dist --project-name luminousdynamics-io --branch master
+          command: pages deploy dist --project-name luminousdynamics-io --branch=${{ github.ref == 'refs/heads/master' && 'master' || 'leptos-review' }}
 
       - name: Report deployment not configured
         if: steps.cloudflare.outputs.configured != 'true'
