@@ -62,6 +62,9 @@ pub fn ProjectsPage() -> impl IntoView {
                                 href=project.repository
                                 link_label="Open source repository"
                             />
+                            <a class="card-link project-deep-link" href=format!("/projects/{}/", project.slug)>
+                                "Read project deep dive →"
+                            </a>
                         }).collect_view()}
                     </div>
                     <Callout>
