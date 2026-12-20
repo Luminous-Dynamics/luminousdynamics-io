@@ -51,7 +51,7 @@ luminousdynamics.io is the only canonical domain currently confirmed as owned by
 
 The website distinguishes active engineering, experimental research, pre-alpha software, proposed work and historical projects. Test counts and benchmark claims belong in project-specific evidence records with exact revisions and reproduction instructions—not as free-floating marketing statistics.
 
-The current project repository README, status files, security notes and CI results are the source of truth for each project's implementation and maturity.
+The current project repository README, status files, security notes and CI results are the source of truth for each project's implementation and maturity. See docs/LEPTOS_ARCHITECTURE.md for the inventory of existing ecosystem Leptos applications and the boundaries between the organization site and product runtimes.
 
 ## Licensing
 
