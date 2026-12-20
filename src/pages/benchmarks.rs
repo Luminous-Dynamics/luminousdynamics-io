@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::components::{Callout, InfoCard, PageHero, PageMeta, SiteLayout};
+use crate::components::{Callout, EvidenceFlow, InfoCard, PageHero, PageMeta, SiteLayout};
 
 #[component]
 pub fn BenchmarksPage() -> impl IntoView {
@@ -21,6 +21,10 @@ pub fn BenchmarksPage() -> impl IntoView {
                     <p class="page-intro">
                         "There is no single state-of-the-art leaderboard for cognition, distributed governance, physics, energy optimization, remote sessions and sovereign operations. Each field has different tasks, safety constraints and accepted evidence. We maintain separate benchmark tracks and publish the conditions under which a result is valid."
                     </p>
+
+                    <h2>"The evidence pipeline"</h2>
+                    <p class="page-intro">"Every benchmark and important engineering claim should pass through the same inspectable chain."</p>
+                    <EvidenceFlow/>
 
                     <h2>"The paradigm shifts"</h2>
                     <div class="content-grid">
