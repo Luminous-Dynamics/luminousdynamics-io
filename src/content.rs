@@ -322,12 +322,12 @@ const SYMTHAEA_REFERENCES: &[ComparatorReference] = &[
     ComparatorReference {
         name: "SWE-bench Pro V2",
         url: "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-        comparison_note: "Long-horizon repository engineering tasks. Pin the V2 task split, verifier and agent budget; retain task-level grades and cost.",
+        comparison_note: "Long-horizon repository engineering tasks. The 22 September 2026 public V2 split has 642 tasks across 11 repositories and a network-locked protocol. Pin the task/verifier revision and agent budget; retain task-level grades and cost.",
     },
     ComparatorReference {
         name: "SWE-rebench V2",
         url: "https://huggingface.co/collections/nebius/swe-rebench-v2",
-        comparison_note: "Fresh issue-derived software engineering tasks. Pin dataset revision, collection window and contamination policy.",
+        comparison_note: "Fresh issue-derived multilingual engineering tasks. Keep training-oriented V2.1 RL material out of held-out evaluation, pin dataset revisions, and check repository/task overlap before scoring.",
     },
     ComparatorReference {
         name: "Terminal-Bench 4.1",
