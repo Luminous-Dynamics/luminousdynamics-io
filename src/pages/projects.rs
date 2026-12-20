@@ -61,7 +61,7 @@ pub fn ProjectsPage() -> impl IntoView {
                                 description=project.description
                                 href=project.repository
                                 link_label="Open source repository"
-                                detail_href=project_detail_route(project.slug)
+                                detail_href=project_detail_route(project.slug).unwrap_or_default()
                             />
                         }).collect_view()}
                     </div>
