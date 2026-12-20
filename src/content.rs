@@ -111,6 +111,16 @@ pub fn featured_projects() -> impl Iterator<Item = &'static ProjectInfo> {
     PROJECTS.iter().filter(|project| project.featured)
 }
 
+pub fn project_detail_route(slug: &str) -> Option<String> {
+    match slug {
+        "symthaea" | "mycelix" | "symtropy" | "sol-atlas" | "xenia" | "luminous-platform" => {
+            Some(format!("/projects/{slug}/"))
+        }
+        _ => None,
+    }
+}
+
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BenchmarkTrack {
     pub name: &'static str,
