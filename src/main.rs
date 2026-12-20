@@ -28,7 +28,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let options = LeptosOptions::builder()
         .output_name("luminousdynamics")
         .site_root("dist")
-        .not_found_path("404")
+        .not_found_path("404".into())
         .build();
 
     let app = {
@@ -51,10 +51,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         copy_dir_all(&static_source, &output_root)?;
     }
 
-    println!(
-        "Generated {} static routes into {}",
-        routes.len(),
-        output_root.display()
-    );
+    println!("Generated static site into {}", output_root.display());
     Ok(())
 }
