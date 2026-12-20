@@ -1,6 +1,25 @@
 use leptos::prelude::*;
+use leptos_meta::{Link as HeadLink, Meta, Title};
 
 #[component]
+
+#[component]
+pub fn PageMeta(
+    #[prop(into)] title: String,
+    #[prop(into)] description: String,
+    #[prop(into)] canonical: String,
+) -> impl IntoView {
+    view! {
+        <Title text=title.clone()/>
+        <Meta name="description" content=description.clone()/>
+        <Meta property="og:type" content="website"/>
+        <Meta property="og:title" content=title/>
+        <Meta property="og:description" content=description/>
+        <Meta property="og:url" content=canonical.clone()/>
+        <HeadLink rel="canonical" href=canonical/>
+    }
+}
+
 pub fn SiteLayout(children: Children) -> impl IntoView {
     view! {
         <a class="skip-link" href="#main-content">"Skip to content"</a>
