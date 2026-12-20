@@ -80,7 +80,7 @@ pub fn ProjectDeepDivePage(project: &'static ProjectDetail) -> impl IntoView {
                                 <p><strong>"Current maturity"</strong></p>
                                 <p>{project.maturity}</p>
                                 <p><strong>"Source"</strong></p>
-                                <a class="card-link" href=project.source_url target="_blank" rel="noopener noreferrer">{project.source_label} ↗</a>
+                                <a class="card-link" href=project.source_url target="_blank" rel="noopener noreferrer">{project.source_label} <span aria-hidden="true">"↗"</span></a>
                                 <p><strong>"Exact source revision"</strong></p>
                                 <p class="source-revision">{project.source_revision}</p>
                                 <p><strong>"As documented"</strong></p>
