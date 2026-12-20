@@ -161,7 +161,7 @@ const SYMTHAEA_BENCHMARKS: &[BenchmarkTrack] = &[
         name: "Capability and reasoning",
         metric: "Held-out task success, calibration and cost",
         target: "Compare against strong model/agent baselines on frozen tasks with identical tools, time, context and compute budgets. Publish accuracy, abstention, calibration, cost and failure type separately; require a statistically supported win on a preregistered dimension.",
-        comparator: "SWE-bench Pro V2, SWE-rebench V2, Terminal-Bench (pinned release), task-specific cognitive and reasoning baselines.",
+        comparator: "SWE-bench Pro V2, SWE-rebench V2, Terminal-Bench 4.1.0 (pinned Harbor release), task-specific cognitive and reasoning baselines.",
     },
     BenchmarkTrack {
         name: "Representation and dynamics",
@@ -330,9 +330,9 @@ const SYMTHAEA_REFERENCES: &[ComparatorReference] = &[
         comparison_note: "Fresh issue-derived software engineering tasks. Pin dataset revision, collection window and contamination policy.",
     },
     ComparatorReference {
-        name: "Terminal-Bench 4.0",
-        url: "https://www.tbench.ai/?version=4.0",
-        comparison_note: "Terminal and systems tasks. Symthaea's benchmark guide flags known verifier-integrity defects in the 4.0.0 release; preserve historical results but use independently adjudicated clean tasks.",
+        name: "Terminal-Bench 4.1",
+        url: "https://www.tbench.ai/?version=4.1",
+        comparison_note: "Current release as of 9 November 2026. Pin Harbor task release v4.1.0 and its verifier; 4.1 updates verifiers for reward-hack resistance and correctness. Do not pool scores across major versions.",
     },
     ComparatorReference {
         name: "Symthaea benchmark guide",
@@ -490,7 +490,7 @@ pub const PROJECT_DETAILS: &[ProjectDetail] = &[
         summary: "An experimental cognitive architecture combining hyperdimensional representations, continuous-time dynamics, active-inference research and privacy-preserving proof systems. Its own README explicitly rejects claims that the system is conscious or generally intelligent.",
         architecture: "The research system combines hyperdimensional computing (HDC), closed-form liquid neural dynamics (CfC/LTC), cognitive and consciousness-relevant indicators, and a zero-knowledge proof stack. The useful engineering question is whether these mechanisms produce measurable, reproducible capabilities under matched tasks—not whether a large codebase or a Φ-like score proves an inner experience.",
         paradigm_shift: "Move from a single intelligence or consciousness score toward a layered evidence model: representation quality, task capability, causal intervention, calibration, robustness and privacy properties are measured independently. A result should state exactly which mechanism caused an improvement and what alternative explanations were excluded.",
-        industry_comparison: "The practical competition is not only against other cognitive architectures. It includes strong transformer/LLM agents, conventional vector and neural representations, task-specific reasoning systems and mature benchmark harnesses. Symthaea's benchmark guide itself warns that historical external benchmark registry paths are absent on its current main branch and that some widely used benchmark releases require verifier-integrity caveats. Every comparison therefore needs pinned task revisions and independent task adjudication.",
+        industry_comparison: "The practical competition is not only against other cognitive architectures. It includes strong transformer/LLM agents, conventional vector and neural representations, task-specific reasoning systems and mature benchmark harnesses. Symthaea's benchmark guide itself warns that historical external benchmark registry paths are absent on its current main branch. Terminal-Bench 4.0 had documented verifier issues; the benchmark subsequently released 4.1 with verifier updates for reward-hack resistance and correctness. Use the pinned 4.1.0 task/verifier release, preserve 4.0 results as a separate historical series, and independently adjudicate high-impact task outcomes. Every comparison therefore needs pinned task revisions and independent task adjudication.",
         benchmarks: SYMTHAEA_BENCHMARKS,
         references: SYMTHAEA_REFERENCES,
         limitations: "The public source reports a mix of internally reproduced cryptographic primitives, measured single-machine loop telemetry, partially supported cognitive indicators and retracted leakage-inflated moral-reasoning figures. Its benchmark guide labels the ethics suite as placeholder work and warns that external suite paths previously referenced are not currently reproducible from that checkout. None of this establishes consciousness, AGI, medical validity or general capability.",
