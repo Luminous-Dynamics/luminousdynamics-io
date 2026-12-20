@@ -84,6 +84,13 @@ def main() -> int:
     if revision_pattern != "^[0-9a-f]{40}$":
         failures.append("run source revisions must be pinned to full lowercase 40-character Git SHAs")
 
+    threshold_fields = set(schema.get("$defs", {}).get("threshold", {}).get("required", []))
+    if "fixedBeforeRun" not in threshold_fields:
+        failures.append("every benchmark threshold must explicitly declare that it was fixed before execution")
+    fixed_before_run = schema.get("$defs", {}).get("threshold", {}).get("properties", {}).get("fixedBeforeRun", {})
+    if fixed_before_run.get("const") is not True:
+        failures.append("fixedBeforeRun must be constrained to true for a published benchmark threshold")
+
     if failures:
         for failure in failures:
             print(f"FAIL: {failure}")
