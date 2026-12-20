@@ -39,13 +39,13 @@ pub fn ResearchPage() -> impl IntoView {
                     </p>
                     <div class="content-grid">
                         <article class="content-card">
-                            <span class="card-index">"SYTHAEA / PAPER CATALOGUE"</span>
+                            <span class="card-index">"SYMTHAEA / PAPER CATALOGUE"</span>
                             <h3>"Symthaea papers index"</h3>
                             <p>"A repository-level inventory of research directions and manuscript folders. The index identifies itself as last updated 18 April 2026 and includes drafts, archived work and historical status labels; verify the individual paper and its current revision before relying on it."</p>
                             <a class="card-link" href="https://github.com/Luminous-Dynamics/symthaea/blob/main/papers/PAPERS_INDEX.md" target="_blank" rel="noopener noreferrer">"Inspect the source index " <span aria-hidden="true">"↗"</span></a>
                         </article>
                         <article class="content-card">
-                            <span class="card-index">"SYTHAEA / EXPERIMENT REPORT"</span>
+                            <span class="card-index">"SYMTHAEA / EXPERIMENT REPORT"</span>
                             <h3>"Fractal Time Lab v0.5"</h3>
                             <p>"A seeded exploratory report (seed 42, 32 trials) that reports mixed results: two of five scorecards met their stated thresholds. Its own claim scope explicitly excludes physical proof, full IIT Phi and production scientific validation."</p>
                             <a class="card-link" href="https://github.com/Luminous-Dynamics/symthaea/blob/main/docs/experiments/fractal-time-lab/latest-report.md" target="_blank" rel="noopener noreferrer">"Inspect the experiment report " <span aria-hidden="true">"↗"</span></a>
