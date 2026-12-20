@@ -1,0 +1,132 @@
+use leptos::prelude::*;
+
+#[component]
+pub fn SiteLayout(children: Children) -> impl IntoView {
+    view! {
+        <a class="skip-link" href="#main-content">"Skip to content"</a>
+        <SiteHeader/>
+        <main id="main-content">
+            {children()}
+        </main>
+        <SiteFooter/>
+    }
+}
+
+#[component]
+pub fn SiteHeader() -> impl IntoView {
+    view! {
+        <header class="site-header">
+            <div class="container nav-shell">
+                <a class="brand" href="/" aria-label="Luminous Dynamics home">
+                    <span class="brand-mark" aria-hidden="true">"LD"</span>
+                    <span class="brand-name">"Luminous Dynamics"</span>
+                </a>
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="/projects/">"Projects"</a>
+                    <a href="/research/">"Research"</a>
+                    <a href="/funding/">"Funding"</a>
+                    <a href="/principles/">"Principles"</a>
+                    <a class="nav-github" href="https://github.com/Luminous-Dynamics" target="_blank" rel="noopener noreferrer">
+                        "GitHub " <span aria-hidden="true">"↗"</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+    }
+}
+
+#[component]
+pub fn SiteFooter() -> impl IntoView {
+    view! {
+        <footer class="site-footer">
+            <div class="container footer-main">
+                <div>
+                    <a class="brand brand-footer" href="/">
+                        <span class="brand-mark" aria-hidden="true">"LD"</span>
+                        <span class="brand-name">"Luminous Dynamics"</span>
+                    </a>
+                    <p>"Independent research and open systems engineering."</p>
+                </div>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="/projects/">"Projects"</a>
+                    <a href="/research/">"Research"</a>
+                    <a href="/funding/">"Funding"</a>
+                    <a href="/principles/">"Principles"</a>
+                    <a href="/library/">"Library"</a>
+                    <a href="/about/">"About"</a>
+                    <a href="https://github.com/Luminous-Dynamics" target="_blank" rel="noopener noreferrer">"GitHub ↗"</a>
+                </nav>
+            </div>
+            <div class="container footer-bottom">
+                <span>"© 2026 Luminous Dynamics"</span>
+                <span>"Truth · Dignity · Flourishing · Sovereignty"</span>
+                <a href="https://ko-fi.com/luminousdynamics" target="_blank" rel="noopener noreferrer">"Support open work ↗"</a>
+            </div>
+        </footer>
+    }
+}
+
+#[component]
+pub fn PageHero(
+    #[prop(into)] eyebrow: String,
+    #[prop(into)] title: String,
+    #[prop(into)] description: String,
+) -> impl IntoView {
+    view! {
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">{eyebrow}</p>
+                <h1>{title}</h1>
+                <p class="hero-lede">{description}</p>
+            </div>
+        </section>
+    }
+}
+
+#[component]
+pub fn ProjectCard(
+    #[prop(into)] status: String,
+    #[prop(into)] category: String,
+    #[prop(into)] title: String,
+    #[prop(into)] description: String,
+    #[prop(into)] href: String,
+    #[prop(into)] link_label: String,
+) -> impl IntoView {
+    view! {
+        <article class="content-card project-card">
+            <div class="card-topline">
+                <span class="status">{status}</span>
+                <span class="card-index">{category}</span>
+            </div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <a class="card-link" href={href} target="_blank" rel="noopener noreferrer">
+                {link_label} <span aria-hidden="true">"↗"</span>
+            </a>
+        </article>
+    }
+}
+
+#[component]
+pub fn InfoCard(
+    #[prop(into)] eyebrow: String,
+    #[prop(into)] title: String,
+    #[prop(into)] description: String,
+) -> impl IntoView {
+    view! {
+        <article class="content-card">
+            <span class="card-index">{eyebrow}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+        </article>
+    }
+}
+
+#[component]
+pub fn Callout(children: Children) -> impl IntoView {
+    view! {
+        <aside class="callout">
+            {children()}
+        </aside>
+    }
+}
