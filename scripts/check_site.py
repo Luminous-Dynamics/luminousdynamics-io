@@ -159,6 +159,16 @@ def main() -> int:
         if not (output / relative).is_file():
             failures.append(f"missing static asset: {relative}")
 
+    css_path = output / "styles.css"
+    if css_path.is_file() and css_path.stat().st_size > 48 * 1024:
+        failures.append(f"styles.css exceeds 48 KiB raw budget: {css_path.stat().st_size} bytes")
+
+    headers_path = output / "_headers"
+    if headers_path.is_file():
+        headers_text = headers_path.read_text(encoding="utf-8")
+        if "Content-Security-Policy:" not in headers_text or "script-src 'none'" not in headers_text:
+            failures.append("_headers: restrictive CSP with script-src 'none' is required")
+
     html_files = sorted(output.rglob("*.html"))
     if not html_files:
         failures.append("no HTML pages were generated")
@@ -166,6 +176,8 @@ def main() -> int:
     page_titles: dict[str, str] = {}
     for page in html_files:
         text = page.read_text(encoding="utf-8")
+        if page.stat().st_size > 80 * 1024:
+            failures.append(f"{page.relative_to(output).as_posix()}: HTML exceeds 80 KiB raw budget")
         lower_text = text.lower()
         rel = page.relative_to(output).as_posix()
 
@@ -230,6 +242,12 @@ def main() -> int:
     sitemap = (output / "sitemap.xml").read_text(encoding="utf-8") if (output / "sitemap.xml").is_file() else ""
     if "https://luminousdynamics.io/" not in sitemap:
         failures.append("sitemap does not declare the canonical .io root")
+    for route in ROUTES:
+        if route == "/404.html":
+            continue
+        sitemap_url = f"https://luminousdynamics.io{route}"
+        if sitemap_url not in sitemap:
+            failures.append(f"sitemap is missing generated route: {sitemap_url}")
     for old_domain in OLD_DOMAINS:
         if old_domain in sitemap.lower():
             failures.append(f"sitemap references former domain {old_domain}")
