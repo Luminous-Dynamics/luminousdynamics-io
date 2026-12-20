@@ -663,7 +663,7 @@ mod tests {
     }
 
     #[test]
-    fn every_detail_has_bounded_benchmark_tracks() {
+    fn every_detail_has_bounded_benchmark_tracks_and_references() {
         for detail in PROJECT_DETAILS {
             assert!(
                 !detail.benchmarks.is_empty(),
@@ -675,6 +675,16 @@ mod tests {
                 assert!(!track.metric.trim().is_empty());
                 assert!(!track.target.trim().is_empty());
                 assert!(!track.comparator.trim().is_empty());
+            }
+            assert!(
+                !detail.references.is_empty(),
+                "{} must define official comparison references",
+                detail.slug
+            );
+            for reference in detail.references {
+                assert!(!reference.name.trim().is_empty());
+                assert!(reference.url.starts_with("https://"));
+                assert!(!reference.comparison_note.trim().is_empty());
             }
         }
     }
