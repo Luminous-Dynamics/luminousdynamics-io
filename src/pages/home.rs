@@ -1,6 +1,7 @@
 use leptos::prelude::*;
 
-use crate::components::{InfoCard, ProjectCard, SiteLayout, PageMeta};
+use crate::components::{InfoCard, SiteLayout, PageMeta};
+use crate::content::featured_projects;
 
 #[component]
 pub fn HomePage() -> impl IntoView {
@@ -99,36 +100,14 @@ pub fn HomePage() -> impl IntoView {
                         <a class="text-link text-link-light" href="/projects/">"Portfolio overview " <span aria-hidden="true">"→"</span></a>
                     </div>
                     <div class="project-list">
-                        <a class="project-row" href="https://github.com/Luminous-Dynamics/symthaea">
-                            <span class="project-type">"COGNITIVE ARCHITECTURE"</span>
-                            <strong>"Symthaea"</strong>
-                            <span>"HDC, continuous-time dynamics, cognitive instrumentation and ZK verification."</span>
-                            <b aria-hidden="true">"↗"</b>
-                        </a>
-                        <a class="project-row" href="https://github.com/Luminous-Dynamics/mycelix">
-                            <span class="project-type">"DECENTRALIZED INFRASTRUCTURE"</span>
-                            <strong>"Mycelix"</strong>
-                            <span>"Agent-centric identity, consent, credentials and experimental commons coordination."</span>
-                            <b aria-hidden="true">"↗"</b>
-                        </a>
-                        <a class="project-row" href="https://github.com/Luminous-Dynamics/symtropy">
-                            <span class="project-type">"MATH & SIMULATION"</span>
-                            <strong>"Symtropy"</strong>
-                            <span>"N-dimensional geometry, physics and state-coupled simulation."</span>
-                            <b aria-hidden="true">"↗"</b>
-                        </a>
-                        <a class="project-row" href="https://github.com/Luminous-Dynamics/xenia-peer">
-                            <span class="project-type">"SECURE COMMUNICATIONS"</span>
-                            <strong>"Xenia"</strong>
-                            <span>"Consent-first peer-to-peer remote sessions; pre-alpha research software."</span>
-                            <b aria-hidden="true">"↗"</b>
-                        </a>
-                        <a class="project-row" href="https://github.com/Luminous-Dynamics/sol-atlas-leptos">
-                            <span class="project-type">"ENERGY SYSTEMS"</span>
-                            <strong>"Sol Atlas"</strong>
-                            <span>"Interactive visualization of energy infrastructure and transition scenarios."</span>
-                            <b aria-hidden="true">"↗"</b>
-                        </a>
+                        {featured_projects().map(|project| view! {
+                            <a class="project-row" href=project.repository>
+                                <span class="project-type">{project.category}</span>
+                                <strong>{project.name}</strong>
+                                <span>{project.description}</span>
+                                <b aria-hidden="true">"↗"</b>
+                            </a>
+                        }).collect_view()}
                     </div>
                     <p class="section-footnote">"Project maturity varies. Repository documentation is the source of truth for current status, limitations and reproducibility instructions."</p>
                 </div>
