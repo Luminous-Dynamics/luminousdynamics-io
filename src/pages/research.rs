@@ -55,6 +55,11 @@ pub fn ResearchPage() -> impl IntoView {
                         "These examples illustrate why we link directly to the source and preserve negative or inconclusive results. A project README, paper index or benchmark report can become stale; the exact commit, data, method and current status must be checked before citing a result."
                     </p>
 
+                    <div class="callout">
+                        <p><strong>"Reusable evidence record: "</strong>"projects can use a shared template to capture exact source revisions, inputs, configurations, execution receipts, pre-set thresholds, negative controls, review scope and limitations. It is a documentation contract, not a certification."</p>
+                        <a class="card-link" href="https://github.com/Luminous-Dynamics/luminousdynamics-io/blob/master/docs/RESEARCH_ARTIFACT_TEMPLATE.md" target="_blank" rel="noopener noreferrer">"Read the research artifact record template " <span aria-hidden="true">"↗"</span></a>
+                    </div>
+
                     <h2>"Research commitments"</h2>
                     <div class="content-grid">
                         <InfoCard eyebrow="01 / ARTIFACTS" title="Reproducible artifacts" description="Prefer immutable commit references, exact commands, pinned fixtures, environment notes and checksums where relevant."/>
