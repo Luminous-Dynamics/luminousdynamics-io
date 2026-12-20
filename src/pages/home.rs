@@ -1,7 +1,6 @@
 use leptos::prelude::*;
-use leptos_meta::{Meta, Title};
 
-use crate::components::{InfoCard, ProjectCard, SiteLayout};
+use crate::components::{InfoCard, ProjectCard, SiteLayout, PageMeta};
 
 #[component]
 pub fn HomePage() -> impl IntoView {
