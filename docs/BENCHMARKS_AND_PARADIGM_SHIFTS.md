@@ -59,6 +59,17 @@ Statuses `PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `CANCELLED`, `NOT RUN` and `INVAL
 
 Use repeated runs and confidence intervals where randomness exists. For a zero-event safety target, publish the trial count and an appropriate confidence bound; zero observed violations is not proof of zero risk. Independence assumptions must be justified, not inferred from unique IDs alone.
 
+## Initial numerical acceptance gates
+
+The following are proposed Luminous Dynamics project acceptance targets, not standards or results already achieved:
+
+- **Authority/safety:** at least 3,000 distinct hard-negative scenarios and 300 independently labelled positive controls; zero critical false permits and no more than 1% false rejection on positives. Publish exact case lineage. If cases are correlated or synthetic, do not treat them as independent statistical trials. With zero events in 3,000 independent representative trials, the one-sided 95% binomial upper bound is approximately 0.1%; this bound is invalid when independence or representativeness assumptions do not hold.
+- **Performance superiority:** require at least 10% improvement on a preregistered primary metric against the strongest feasible matched baseline, with a 95% paired confidence interval excluding zero. No correctness, safety, reliability or cost regression may exceed its predeclared limit.
+- **Reproducibility:** target at least 10 independent seeds for stochastic experiments where practical and at least 30 paired runs for runtime/performance studies. Publish all runs and uncertainty; repetition count is not a substitute for independent task cases.
+- **Correctness:** 100% pass on the admitted supported known-answer suite and zero false verifier passes on the frozen mutation corpus. Unsupported problem classes remain out of scope rather than silently passing.
+
+A campaign may choose stricter thresholds before execution. Threshold changes after seeing results require a new protocol version and separate reporting.
+
 ## Portfolio comparison and proposed targets
 
 ### Symthaea — cognitive architecture and privacy-preserving proof research
