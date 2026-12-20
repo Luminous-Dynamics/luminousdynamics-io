@@ -2,8 +2,6 @@ use leptos::prelude::*;
 use leptos_meta::{Link as HeadLink, Meta, Title};
 
 #[component]
-
-#[component]
 pub fn PageMeta(
     #[prop(into)] title: String,
     #[prop(into)] description: String,
@@ -20,6 +18,7 @@ pub fn PageMeta(
     }
 }
 
+#[component]
 pub fn SiteLayout(children: Children) -> impl IntoView {
     view! {
         <a class="skip-link" href="#main-content">"Skip to content"</a>
