@@ -17,7 +17,9 @@ This repository builds a multi-page website with **Leptos 0.8** and **leptos_sta
 | Route | Purpose |
 |---|---|
 | / | Organization and research portfolio overview |
-| /projects/ | Project index with explicit maturity descriptions |
+| /projects/ | Project index with explicit maturity descriptions and links to deep dives |
+| /projects/{symthaea,mycelix,symtropy,sol-atlas,xenia,luminous-platform}/ | Individual project architecture, evidence, limitations and benchmark plans |
+| /benchmarks/ | Portfolio-wide paradigm shifts, industry comparators and proposed acceptance criteria |
 | /research/ | Evidence and reproducibility standards |
 | /funding/ | Research programmes and funding priorities |
 | /principles/ | Structural Love and the Eight Harmonies |
@@ -51,7 +53,7 @@ luminousdynamics.io is the only canonical domain currently confirmed as owned by
 
 The website distinguishes active engineering, experimental research, pre-alpha software, proposed work and historical projects. Test counts and benchmark claims belong in project-specific evidence records with exact revisions and reproduction instructions—not as free-floating marketing statistics.
 
-The current project repository README, status files, security notes and CI results are the source of truth for each project's implementation and maturity. See docs/LEPTOS_ARCHITECTURE.md for the inventory of existing ecosystem Leptos applications and the boundaries between the organization site and product runtimes.
+The current project repository README, status files, security notes and CI results are the source of truth for each project's implementation and maturity. Each project deep dive pins the source revision used for its editorial snapshot and labels benchmark goals as proposed rather than achieved. See docs/LEPTOS_ARCHITECTURE.md for the inventory of existing ecosystem Leptos applications and the boundaries between the organization site and product runtimes. The full benchmark strategy is in docs/BENCHMARKS_AND_PARADIGM_SHIFTS.md; reusable experimental receipts are specified in docs/RESEARCH_ARTIFACT_TEMPLATE.md.
 
 ## Licensing
 
