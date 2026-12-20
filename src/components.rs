@@ -161,3 +161,54 @@ pub fn Callout(children: Children) -> impl IntoView {
         </aside>
     }
 }
+
+#[component]
+pub fn EvidenceFlow() -> impl IntoView {
+    view! {
+        <ol class="evidence-flow" aria-label="Proof-carrying engineering workflow">
+            <li>
+                <span class="evidence-flow-number">"01"</span>
+                <div>
+                    <strong>"Question and scope"</strong>
+                    <p>"State a falsifiable claim, intended decision, limitations and failure conditions."</p>
+                </div>
+            </li>
+            <li>
+                <span class="evidence-flow-number">"02"</span>
+                <div>
+                    <strong>"Freeze provenance"</strong>
+                    <p>"Bind source revision, inputs, data rights, configuration, baselines and thresholds."</p>
+                </div>
+            </li>
+            <li>
+                <span class="evidence-flow-number">"03"</span>
+                <div>
+                    <strong>"Authorize and execute"</strong>
+                    <p>"Run within a bounded authority and resource budget; retain exact commands and raw outputs."</p>
+                </div>
+            </li>
+            <li>
+                <span class="evidence-flow-number">"04"</span>
+                <div>
+                    <strong>"Observe independently"</strong>
+                    <p>"Use a verifier or observer that does not simply trust the system's success response."</p>
+                </div>
+            </li>
+            <li>
+                <span class="evidence-flow-number">"05"</span>
+                <div>
+                    <strong>"Reconcile outcomes"</strong>
+                    <p>"Separate pass, fail, blocked, stale, disputed and unknown. Unknown is never silently promoted."</p>
+                </div>
+            </li>
+            <li>
+                <span class="evidence-flow-number">"06"</span>
+                <div>
+                    <strong>"Publish the receipt"</strong>
+                    <p>"Record exact revisions, digests, raw results, uncertainty, review scope and reproducible instructions."</p>
+                </div>
+            </li>
+        </ol>
+    }
+}
+
