@@ -10,7 +10,8 @@ use leptos_router::{
 use crate::pages::{
     about::AboutPage, funding::FundingPage, home::HomePage, library::LibraryPage,
     not_found::NotFoundPage, principles::PrinciplesPage, projects::ProjectsPage,
-    research::ResearchPage,
+    research::ResearchPage, benchmarks::BenchmarksPage,
+    project_detail::{MycelixDetailPage, PlatformDetailPage, SolAtlasDetailPage, SymthaeaDetailPage, SymtropyDetailPage, XeniaDetailPage},
 };
 
 pub fn shell(_options: LeptosOptions) -> impl IntoView {
@@ -58,11 +59,14 @@ pub fn App() -> impl IntoView {
                     view=ProjectsPage
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
-                <Route
-                    path=path!("/research/")
-                    view=ResearchPage
-                    ssr=SsrMode::Static(StaticRoute::new())
-                />
+                <Route path=path!("/research/") view=ResearchPage ssr=SsrMode::Static(StaticRoute::new())/>
+                <Route path=path!("/benchmarks/") view=BenchmarksPage ssr=SsrMode::Static(StaticRoute::new())/>
+                <Route path=path!("/projects/symthaea/") view=SymthaeaDetailPage ssr=SsrMode::Static(StaticRoute::new())/>
+                <Route path=path!("/projects/mycelix/") view=MycelixDetailPage ssr=SsrMode::Static(StaticRoute::new())/>
+                <Route path=path!("/projects/symtropy/") view=SymtropyDetailPage ssr=SsrMode::Static(StaticRoute::new())/>
+                <Route path=path!("/projects/sol-atlas/") view=SolAtlasDetailPage ssr=SsrMode::Static(StaticRoute::new())/>
+                <Route path=path!("/projects/xenia/") view=XeniaDetailPage ssr=SsrMode::Static(StaticRoute::new())/>
+                <Route path=path!("/projects/luminous-platform/") view=PlatformDetailPage ssr=SsrMode::Static(StaticRoute::new())/>
                 <Route
                     path=path!("/funding/")
                     view=FundingPage
