@@ -6,3 +6,5 @@ pub mod not_found;
 pub mod principles;
 pub mod projects;
 pub mod research;
+pub mod project_detail;
+pub mod benchmarks;
