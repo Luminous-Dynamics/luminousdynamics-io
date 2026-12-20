@@ -51,6 +51,31 @@ pub fn BenchmarksPage() -> impl IntoView {
                         </table>
                     </div>
 
+                    <h2>"Initial competitive acceptance gates"</h2>
+                    <p class="page-intro">"These are proposed Luminous Dynamics acceptance targets, not industry standards or achieved performance. Freeze them before a benchmark campaign and revise only through a documented versioned protocol."</p>
+                    <div class="content-grid">
+                        <InfoCard
+                            eyebrow="SAFETY / AUTHORITY"
+                            title="Zero critical false permits"
+                            description="Initial corpus: at least 3,000 distinct hard-negative cases plus at least 300 independently labelled positive controls. Target zero critical false permits and no more than 1% false rejection on positives. Publish case lineage, counts and confidence bounds; correlated or synthetic cases do not create independent statistical evidence."
+                        />
+                        <InfoCard
+                            eyebrow="PERFORMANCE / INDUSTRY"
+                            title="At least 10% matched improvement"
+                            description="A performance superiority claim should show at least 10% improvement on a preregistered primary metric against the strongest feasible matched baseline, with a 95% paired confidence interval excluding zero. Correctness, failure rate, energy and total cost may not regress beyond predeclared limits."
+                        />
+                        <InfoCard
+                            eyebrow="REPRODUCIBILITY"
+                            title="Complete traceable reruns"
+                            description="For stochastic experiments, target at least 10 independent seeds where practical. For runtime/performance comparisons, use at least 30 paired runs on pinned hardware. Publish all runs, uncertainty, exclusions and exact artifacts."
+                        />
+                        <InfoCard
+                            eyebrow="CORRECTNESS"
+                            title="All admitted known-answer cases pass"
+                            description="Target 100% pass on the supported deterministic reference suite and zero false verifier passes on identity, unit, sign, stale-input, revocation and constraint mutations. Unsupported cases remain explicitly unsupported."
+                        />
+                    </div>
+
                     <h2>"Common measurement contract"</h2>
                     <ol class="numbered-list">
                         <li>"Freeze the task corpus, inclusion rules, expected outcomes, input digests and benchmark version before running."</li>
