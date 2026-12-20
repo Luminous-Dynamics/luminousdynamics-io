@@ -9,7 +9,9 @@ Current first-party routes:
 | Route | Responsibility |
 |---|---|
 | / | Organizational overview and selected project portfolio |
-| /projects/ | Typed project catalogue with explicit maturity wording |
+| /projects/ | Typed project catalogue with explicit maturity wording and six detail links |
+| /projects/{symthaea,mycelix,symtropy,sol-atlas,xenia,luminous-platform}/ | Static project deep dives: architecture, evidence snapshot, limitations and proposed benchmark tracks |
+| /benchmarks/ | Cross-portfolio paradigm shifts, industry comparator families and proposed acceptance targets |
 | /research/ | Evidence and reproducibility standards |
 | /funding/ | Funding priorities and collaboration pathways |
 | /principles/ | Structural Love and the Eight Harmonies as philosophical commitments |
@@ -17,7 +19,7 @@ Current first-party routes:
 | /about/ | Organization, values and accountability |
 | /404.html | Branded static not-found page |
 
-Shared components live in src/components.rs. Project metadata lives in src/content.rs and is used by both the homepage and project index so descriptions and status labels do not drift. Page titles, descriptions, Open Graph fields and canonical URLs are emitted from the shared PageMeta component.
+Shared components live in src/components.rs. Project cards use a typed registry in src/content.rs; the six detailed project profiles are also data in that registry. The homepage, catalogue and deep-dive routes use these shared definitions so names and status labels do not drift. A separate benchmark page states portfolio-wide research principles and comparator families. Page titles, descriptions, Open Graph/Twitter fields and canonical URLs are emitted from the shared PageMeta component. static/sitemap.xml and scripts/check_site.py must stay in parity with every generated route. The validator enforces raw HTML/CSS byte budgets, route integrity, unique titles, accessibility structure, safe external links and the restrictive CSP.
 
 ## Existing Leptos work in the ecosystem
 
