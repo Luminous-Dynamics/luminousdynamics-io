@@ -18,7 +18,7 @@ use crate::pages::{
     research::ResearchPage,
 };
 
-pub fn shell(options: LeptosOptions) -> impl IntoView {
+pub fn shell(_options: LeptosOptions) -> impl IntoView {
     view! {
         <!DOCTYPE html>
         <html lang="en">
@@ -27,7 +27,6 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
                 <meta name="theme-color" content="#101b2b"/>
                 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-                <link rel="canonical" href="https://luminousdynamics.io/"/>
                 <MetaTags/>
             </head>
             <body>
@@ -49,7 +48,6 @@ pub fn App() -> impl IntoView {
             content="Luminous Dynamics develops open-source research systems across cognitive architectures, decentralized coordination, resilient computing and simulation."
         />
         <Meta property="og:type" content="website"/>
-        <Meta property="og:url" content="https://luminousdynamics.io/"/>
         <Meta property="og:title" content="Luminous Dynamics"/>
         <Meta property="og:description" content="Verifiable systems. Shared infrastructure. Human flourishing."/>
 
