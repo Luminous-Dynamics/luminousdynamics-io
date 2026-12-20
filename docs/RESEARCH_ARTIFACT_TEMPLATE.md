@@ -2,7 +2,7 @@
 
 > **Template only.** Copy this file into a project and complete it for one bounded claim, benchmark, experiment or engineering evaluation. An incomplete record is not evidence of a result.
 >
-> Machine-readable companion: [research-artifact.schema.json](schemas/research-artifact.schema.json) (JSON Schema Draft 2020-12). Use it to validate structured records before publication.
+> Machine-readable companion: [research-artifact.schema.json](schemas/research-artifact.schema.json) (JSON Schema Draft 2020-12). See the [schema guide](RESEARCH_SCHEMA_GUIDE.md) for validation semantics; schema validation is not scientific validation.
 
 ## 1. Artifact identity
 
