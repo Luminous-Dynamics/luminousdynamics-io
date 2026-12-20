@@ -1,20 +1,15 @@
 use leptos::prelude::*;
 use leptos_meta::{Meta, MetaTags, Stylesheet, Title};
 use leptos_router::{
+    SsrMode,
     components::{FlatRoutes, Route, Router},
     path,
     static_routes::StaticRoute,
-    SsrMode,
 };
 
 use crate::pages::{
-    about::AboutPage,
-    funding::FundingPage,
-    home::HomePage,
-    library::LibraryPage,
-    not_found::NotFoundPage,
-    principles::PrinciplesPage,
-    projects::ProjectsPage,
+    about::AboutPage, funding::FundingPage, home::HomePage, library::LibraryPage,
+    not_found::NotFoundPage, principles::PrinciplesPage, projects::ProjectsPage,
     research::ResearchPage,
 };
 
