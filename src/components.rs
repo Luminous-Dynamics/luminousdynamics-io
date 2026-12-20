@@ -44,6 +44,8 @@ pub fn SiteHeader() -> impl IntoView {
                     <a href="/research/">"Research"</a>
                     <a href="/funding/">"Funding"</a>
                     <a href="/principles/">"Principles"</a>
+                    <a href="/library/">"Library"</a>
+                    <a href="/about/">"About"</a>
                     <a class="nav-github" href="https://github.com/Luminous-Dynamics" target="_blank" rel="noopener noreferrer">
                         "GitHub " <span aria-hidden="true">"↗"</span>
                     </a>
