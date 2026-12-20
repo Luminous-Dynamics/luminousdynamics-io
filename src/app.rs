@@ -8,10 +8,19 @@ use leptos_router::{
 };
 
 use crate::pages::{
-    about::AboutPage, funding::FundingPage, home::HomePage, library::LibraryPage,
-    not_found::NotFoundPage, principles::PrinciplesPage, projects::ProjectsPage,
-    research::ResearchPage, benchmarks::BenchmarksPage,
-    project_detail::{MycelixDetailPage, PlatformDetailPage, SolAtlasDetailPage, SymthaeaDetailPage, SymtropyDetailPage, XeniaDetailPage},
+    about::AboutPage,
+    benchmarks::BenchmarksPage,
+    funding::FundingPage,
+    home::HomePage,
+    library::LibraryPage,
+    not_found::NotFoundPage,
+    principles::PrinciplesPage,
+    project_detail::{
+        MycelixDetailPage, PlatformDetailPage, SolAtlasDetailPage, SymthaeaDetailPage,
+        SymtropyDetailPage, XeniaDetailPage,
+    },
+    projects::ProjectsPage,
+    research::ResearchPage,
 };
 
 pub fn shell(_options: LeptosOptions) -> impl IntoView {
